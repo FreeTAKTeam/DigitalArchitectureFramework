@@ -32,7 +32,7 @@
      "statement": "Every action declares its input, output, errors, precondition and postcondition.",
      "check": "check_fixtures.py"},
     {"id": "SY-01", "input": "sync", "severity": "error", "origin": "project",
-     "statement": "Every when, where and then clause names an action or query the concepts file declares; every err <code> is a declared error.",
+     "statement": "Every rule has a when and a then clause. Every when, where and then clause names an action or query the concepts file declares; every err <code> is a declared error; every then argument is an input of its action; every output.<f> is an output of the when action and every input.<f> an input of it.",
      "check": "check_fixtures.py"},
     {"id": "SY-02", "input": "sync", "severity": "error", "origin": "project",
      "statement": "A rule file is valid synchronization format 1 and equals its canonical rendering.",

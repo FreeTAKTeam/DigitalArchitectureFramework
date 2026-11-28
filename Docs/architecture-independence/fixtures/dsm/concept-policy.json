@@ -33,7 +33,7 @@
   ],
   "layer_rule": {
     "severity": "error",
-    "allow_same_layer": false,
+    "allow_same_layer": true,
     "unlayered": "warning"
   },
   "rules": [

@@ -33,27 +33,48 @@ def check(concepts, sync_text, trace, graph=None):
                 if mc in owner and who != owner[mc]:
                     found.append(("CS-02", f"{e['from']} controls {mc}, which is state of {owner[mc]}"))
 
-    actions = {(c["name"], a["name"]): {x if isinstance(x, str) else x["code"] for x in a["errors"]}
-               for c in concepts["concepts"] for a in c["actions"]}
-    queries = {(c["name"], q["name"]) for c in concepts["concepts"] for q in c["queries"]}
-    rules = re.split(r"\n(?=rule )", sync_text)[1:]
+    spec = {(c["name"], a["name"]): a for c in concepts["concepts"] for a in c["actions"]}
+    queries = {(c["name"], q["name"]): q for c in concepts["concepts"] for q in c["queries"]}
+    errors = lambda a: {x if isinstance(x, str) else x["code"] for x in a["errors"]}
+    arg_names = lambda args: re.findall(r"(?:^|,)\s*(\w+)=", args)
     names = set()
-    for r in rules:
+    for r in re.split(r"\n(?=rule )", sync_text)[1:]:
         rid = r.split()[1]
         names.add(rid)
+        r = re.sub(r'"(?:[^"\\]|\\.)*"', '""', r)  # text inside literals is not a reference
         if "\n  trace " not in r:
             found.append(("SY-03", f"rule {rid} has no trace"))
-        w = re.search(r"when (\w+)\.(\w+) (ok|err)(?: (\w+))?", r)
-        if (w[1], w[2]) not in actions:
+        w = re.search(r"\n  when (\w+)\.(\w+) (ok|err)(?: (\w+))?", r)
+        t = re.search(r"\n  then (\w+)\.(\w+)\(([^)]*)\)", r)
+        if not w or not t:
+            found.append(("SY-01", f"rule {rid} has no {'when' if not w else 'then'} clause"))
+            continue
+        when = spec.get((w[1], w[2]))
+        if when is None:
             found.append(("SY-01", f"rule {rid}: when {w[1]}.{w[2]} is not a declared action"))
-        elif w[4] and w[4] not in actions[(w[1], w[2])]:
-            found.append(("SY-01", f"rule {rid}: {w[4]} is not an error of {w[1]}.{w[2]}"))
-        for q in re.findall(r"where (\w+)\.(\w+)\(", r):
-            if q not in queries:
-                found.append(("SY-01", f"rule {rid}: query {q[0]}.{q[1]} is not declared"))
-        t = re.search(r"then (\w+)\.(\w+)\(", r)
-        if (t[1], t[2]) not in actions:
+        else:
+            if w[4] and w[4] not in errors(when):
+                found.append(("SY-01", f"rule {rid}: {w[4]} is not an error of {w[1]}.{w[2]}"))
+            for side, f in re.findall(r"\b(input|output)\.(\w+)", r):
+                if side == "output" and w[3] == "err":
+                    found.append(("SY-01", f"rule {rid}: a rule matching err may not read output.{f}"))
+                elif f not in when[side]:
+                    found.append(("SY-01", f"rule {rid}: {side}.{f} is not an {side} of {w[1]}.{w[2]}"))
+        for qc, qn, args in re.findall(r"\n  where (\w+)\.(\w+)\(([^)]*)\)", r):
+            q = queries.get((qc, qn))
+            if q is None:
+                found.append(("SY-01", f"rule {rid}: query {qc}.{qn} is not declared"))
+                continue
+            for k in arg_names(args):
+                if k not in q["input"]:
+                    found.append(("SY-01", f"rule {rid}: {k} is not an input of query {qc}.{qn}"))
+        then = spec.get((t[1], t[2]))
+        if then is None:
             found.append(("SY-01", f"rule {rid}: then {t[1]}.{t[2]} is not a declared action"))
+            continue
+        for k in arg_names(t[3]):
+            if k not in then["input"]:
+                found.append(("SY-01", f"rule {rid}: {k} is not an input of {t[1]}.{t[2]}"))
 
     for link in trace["links"]:
         req = link["requirement"]
@@ -74,6 +95,8 @@ def load(p):
 
 if __name__ == "__main__":
     severity = {r["id"]: r["severity"] for r in load(Path(__file__).parent / "rules.json")["rules"]}
+    if len(sys.argv) not in (1, 4, 5):
+        sys.exit(__doc__)
     if len(sys.argv) > 1:
         g = load(sys.argv[4]) if len(sys.argv) > 4 else None
         found = check(load(sys.argv[1]), Path(sys.argv[2]).read_text(), load(sys.argv[3]), g)
@@ -83,7 +106,13 @@ if __name__ == "__main__":
         assert found == [], found
         bad = check(c, s, t, load(HERE / "dsm/cyclic.json"))
         assert [r for r, _ in bad] == ["CS-02"], bad  # notify also controls Task
-        print("ok: reference fixtures pass; cyclic.json breaks CS-02 as expected")
+        typo = check(c, s.replace("send(team=output.team", "send(teem=output.tem"), t)
+        assert [m for _, m in typo] == [
+            "rule notify-team-on-completion: output.tem is not an output of checklist.complete",
+            "rule notify-team-on-completion: teem is not an input of notify.send"], typo
+        no_when = check(c, s.replace("  when checklist.complete ok\n  where", "  where"), t)
+        assert ("SY-01", "rule notify-team-on-completion has no when clause") in no_when, no_when
+        print("ok: reference fixtures pass; cyclic.json breaks CS-02; a field typo and a missing when break SY-01")
     for rule, msg in found:
         print(f"{severity[rule]}: {rule}: {msg}")
     sys.exit(1 if any(severity[r] == "error" for r, _ in found) else 0)

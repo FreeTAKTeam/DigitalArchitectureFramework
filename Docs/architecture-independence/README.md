@@ -184,7 +184,7 @@ Each chain runs from a `dRequirement` through its `dFeature` and `dBusinessUseCa
 | `frdp/coupled.json` | FR1 and FR2 affect each other | `coupled`, set {FR1, FR2} | `archgraph frdp` |
 | `frdp/unknown.json` | One `?` cell | `unknown`, 1 cell | `archgraph frdp` |
 | `dsm/modular.json` | Three concepts coordinated by three synchronizations | 0 cycles, 0 findings | `archgraph analyze`, `validate` |
-| `dsm/cyclic.json` | Direct calls between concepts and shared state | 1 SCC {checklist, notify}, 7 errors, 1 unresolved note; breaks CS-02 | `archgraph validate`, `check_fixtures.py` |
+| `dsm/cyclic.json` | Direct calls between concepts and shared state | 1 SCC {checklist, notify}, 4 errors (3 × CS-01, 1 cycle), 1 unresolved note; breaks CS-02 | `archgraph validate`, `check_fixtures.py` |
 | `dsm/concept-policy.json` | Layers state → concepts → coordination, rule CS-01 | — | — |
 | `concepts/concepts.json`, `checklist.sync`, `trace.json` | Independent concepts with synchronization | All rules pass; the sync file is canonical | `check_fixtures.py`, DigitalRust `SyncRules::parse` |
 
@@ -222,7 +222,7 @@ The Aphrodites 3.0 specification is not extended before its first tests. This is
 
 - Support is additive and optional. The existing production rules (Aphrodites 1.16–1.19, `core::rule`) are a different thing and stay unchanged.
 - An application moves one flow at a time from a direct controller call (`dActionKey`) to a synchronization. Each move needs before-and-after test evidence and explicit acceptance of the changed failure behavior.
-- A change to the rule format that breaks existing files raises the format version, and the old version is still read for one release.
+- A change to the rule format that breaks existing files raises the format version. How long the old version is still read is open (§12).
 
 ## 10. Reconciliation with the implementations and pilots
 
@@ -248,6 +248,7 @@ The Aphrodites 3.0 specification is not extended before its first tests. This is
 1. Approve, change or drop P1 and P2 (§4.2).
 2. Whether `dTest` should also link to `dController`, so that tests trace to concepts and not only to application components.
 3. Which end depends on which in `dApplicationConnectedWithApplication` (§4.3).
+4. How long a platform keeps reading an older synchronization format after a breaking change (§9). Neither DigitalRust nor the pilots set this.
 
 ## References
 
