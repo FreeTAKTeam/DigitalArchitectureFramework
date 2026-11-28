@@ -1490,6 +1490,8 @@ Sub WriteUmlConnectorFeatures(c, relIri, clientIri, supplierIri)
             If Trim(CStr(c.SupplierEnd.Cardinality)) <> "" Then W "    uml:targetMultiplicity " & Lit(c.SupplierEnd.Cardinality) & " ;"
             If Trim(CStr(c.ClientEnd.Navigable)) <> "" Then W "    uml:sourceNavigability " & Lit(c.ClientEnd.Navigable) & " ;"
             If Trim(CStr(c.SupplierEnd.Navigable)) <> "" Then W "    uml:targetNavigability " & Lit(c.SupplierEnd.Navigable) & " ;"
+            If Trim(CStr(c.ClientEnd.Role)) <> "" Then W "    uml:sourceRole " & Lit(c.ClientEnd.Role) & " ;"
+            If Trim(CStr(c.SupplierEnd.Role)) <> "" Then W "    uml:targetRole " & Lit(c.SupplierEnd.Role) & " ;"
             W "    uml:sourceAggregation " & Lit(UmlAggregationName(c.ClientEnd.Aggregation)) & " ;"
             W "    uml:targetAggregation " & Lit(UmlAggregationName(c.SupplierEnd.Aggregation)) & " ."
             W ""

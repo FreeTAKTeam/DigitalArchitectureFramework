@@ -70,6 +70,14 @@ DAF separates three kinds of logic and models each with its own concepts:
 * Rule is on the Model page of the Digital Engineering toolbox, after Controller.
 * The manual's new section "Logic in DAF" explains the three kinds of logic, the rule kinds with examples, how to model controllers and rules, and how to record rules found in existing code.
 
+**Action Key properties (Beta 7).**
+* The Action Key relationship (`dActionKey`) between two controllers, or between a view and a controller, gains `action`, `method`, `context`, `config` and `decorator`. They say which action the key triggers, which operation it calls, the context it is valid in, the configuration that defines it, and a decorator such as REST that exposes it as a service.
+* Each one is mandatory but may be empty. A Beta 6 model with action keys needs an empty string for each property it lacks; see [MIGRATION.md](MIGRATION.md), Part 6.
+
+**Role names on association ends (Beta 7).**
+* An association between two model classes keeps the role name of each end. The DAF UML vocabulary (`technology/rdf/DAF-uml.ttl`, version 1.1.0) gains `uml:sourceRole` and `uml:targetRole`, and the model exporter writes them when an end has a role name.
+* Two associations between the same two classes can now be told apart, for example a task's owner and a task's creator.
+
 **Relationships and names.**
 Every relationship end has a multiplicity, and ends that blocked realistic models are opened. Misspelled names are corrected:
 
@@ -125,7 +133,7 @@ The properties `Likehood`, `MounthPath` and `plattform` are now `likelihood`, `M
 * quicklinker: the QuickLink definition of the metamodel, for creating only valid connections.
 * referenceData: reference data and script groups used in the MDG.
 * Repository Structure: the TOGAF-based catalog structure for an enterprise repository.
-* technology: the DAF MDG technology file (`DAF.xml`) and, under `rdf`, the generated semantic model. `generate_schema_oas.py` regenerates the JSON schema and the OpenAPI description from the semantic model (Python with rdflib and PyYAML: `python technology/generate_schema_oas.py technology/rdf/DAF-semantic-model.ttl API/DigitalArchitectureFramework-OAS.yaml Metamodel_json/DAFSchema.json API/DigitalArchitectureFramework-OAS.yaml "7.0.0 Beta 5"`).
+* technology: the DAF MDG technology file (`DAF.xml`) and, under `rdf`, the generated semantic model. `generate_schema_oas.py` regenerates the JSON schema and the OpenAPI description from the semantic model (Python with rdflib and PyYAML: `python technology/generate_schema_oas.py technology/rdf/DAF-semantic-model.ttl API/DigitalArchitectureFramework-OAS.yaml Metamodel_json/DAFSchema.json API/DigitalArchitectureFramework-OAS.yaml "7.0.0 Beta 7"`).
 * test model: models for testing the metamodel and the MDG.
 * toolboxes: the toolbox profiles, organized by role.
 * VB scripts: scripts that automate tasks within EA, such as profile and semantic model generation.
