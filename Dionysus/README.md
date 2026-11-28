@@ -19,3 +19,7 @@ Dionysus cites Aphrodites by rule number. The Aphrodites files it names are in t
 ## How it is tested
 
 One step at a time, as Aphrodites is: build the step on a client framework, against a server at the Aphrodites step it needs, run its checks, correct the specification from what was learned, and only then start the next step.
+
+## Rust implementation
+
+[DigitalRust — Dionysus UI Kit](https://github.com/FreeTAKTeam/DigitalRust/blob/0be1662fec892ef7c0c4507643d066e4a14a6480/docs/Dionysus_UI_Kit_Specification.md) is the proposed native Rust implementation, with Rune first and GPUI second. The physical technology choices and visual certification belong in DigitalRust, not the technology-neutral Dionysus specification. No conformance is claimed until the Filmology checks pass.
