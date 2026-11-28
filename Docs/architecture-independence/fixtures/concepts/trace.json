@@ -1,0 +1,15 @@
+{
+  "schema": "daf-independence/trace/v1",
+  "daf": "7.0.0 Beta 7",
+  "links": [
+    {"requirement": "dRequirement:REQ-CL-01", "feature": "dFeature:task-completion", "use_case": "dBusinessUseCase:complete-task",
+     "concept": "dController:checklist", "synchronizations": [],
+     "implementation": "src/concepts/checklist.rs", "tests": ["dTest:checklist-complete-pre-post"]},
+    {"requirement": "dRequirement:REQ-CL-02", "feature": "dFeature:team-notification", "use_case": "dBusinessUseCase:notify-team",
+     "concept": "dController:notify", "synchronizations": ["notify-team-on-completion", "reopen-when-team-empty"],
+     "implementation": "src/concepts/notify.rs", "tests": ["dTest:notify-on-completion", "dTest:reopen-when-team-empty"]},
+    {"requirement": "dRequirement:REQ-CL-03", "feature": "dFeature:audit-trail", "use_case": "dBusinessUseCase:audit-changes",
+     "concept": "dController:audit", "synchronizations": ["audit-task-completed", "audit-notification-sent"],
+     "implementation": "src/concepts/audit.rs", "tests": ["dTest:audit-append-only"]}
+  ]
+}

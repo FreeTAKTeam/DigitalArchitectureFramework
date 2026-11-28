@@ -1,0 +1,179 @@
+{
+  "schema": "archgraph/graph/v1",
+  "source": {
+    "extractor": "daf-model",
+    "commit": "fixture",
+    "dirty": false,
+    "settings": {
+      "mapping": "Docs/architecture-independence/README.md section 4.3"
+    },
+    "limitations": [
+      "synthetic fixture, not extracted from a real twin"
+    ]
+  },
+  "components": [
+    {
+      "id": "ctl:checklist",
+      "kind": "dController",
+      "group": "concepts"
+    },
+    {
+      "id": "ctl:notify",
+      "kind": "dController",
+      "group": "concepts"
+    },
+    {
+      "id": "ctl:audit",
+      "kind": "dController",
+      "group": "concepts"
+    },
+    {
+      "id": "mc:Task",
+      "kind": "dModelClass",
+      "group": "state"
+    },
+    {
+      "id": "mc:Team",
+      "kind": "dModelClass",
+      "group": "state"
+    },
+    {
+      "id": "mc:Message",
+      "kind": "dModelClass",
+      "group": "state"
+    },
+    {
+      "id": "mc:AuditEntry",
+      "kind": "dModelClass",
+      "group": "state"
+    },
+    {
+      "id": "sync:notify-team-on-completion",
+      "kind": "synchronization",
+      "group": "coordination"
+    },
+    {
+      "id": "sync:audit-task-completed",
+      "kind": "synchronization",
+      "group": "coordination"
+    },
+    {
+      "id": "sync:audit-notification-sent",
+      "kind": "synchronization",
+      "group": "coordination"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ctl:checklist",
+      "to": "mc:Task",
+      "kind": "dControllerControlsModel",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "checklist controls Task"
+        }
+      ]
+    },
+    {
+      "from": "ctl:checklist",
+      "to": "mc:Team",
+      "kind": "dControllerControlsModel",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "checklist controls Team"
+        }
+      ]
+    },
+    {
+      "from": "ctl:notify",
+      "to": "mc:Message",
+      "kind": "dControllerControlsModel",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "notify controls Message"
+        }
+      ]
+    },
+    {
+      "from": "ctl:audit",
+      "to": "mc:AuditEntry",
+      "kind": "dControllerControlsModel",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "audit controls AuditEntry"
+        }
+      ]
+    },
+    {
+      "from": "sync:notify-team-on-completion",
+      "to": "ctl:checklist",
+      "kind": "sync-when",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "sync:notify-team-on-completion matches a completion of ctl:checklist"
+        }
+      ]
+    },
+    {
+      "from": "sync:notify-team-on-completion",
+      "to": "ctl:notify",
+      "kind": "sync-then",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "sync:notify-team-on-completion invokes an action of ctl:notify"
+        }
+      ]
+    },
+    {
+      "from": "sync:audit-task-completed",
+      "to": "ctl:checklist",
+      "kind": "sync-when",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "sync:audit-task-completed matches a completion of ctl:checklist"
+        }
+      ]
+    },
+    {
+      "from": "sync:audit-task-completed",
+      "to": "ctl:audit",
+      "kind": "sync-then",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "sync:audit-task-completed invokes an action of ctl:audit"
+        }
+      ]
+    },
+    {
+      "from": "sync:audit-notification-sent",
+      "to": "ctl:notify",
+      "kind": "sync-when",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "sync:audit-notification-sent matches a completion of ctl:notify"
+        }
+      ]
+    },
+    {
+      "from": "sync:audit-notification-sent",
+      "to": "ctl:audit",
+      "kind": "sync-then",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "sync:audit-notification-sent invokes an action of ctl:audit"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

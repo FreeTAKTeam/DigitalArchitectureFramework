@@ -1,0 +1,155 @@
+{
+  "schema": "archgraph/graph/v1",
+  "source": {
+    "extractor": "daf-model",
+    "commit": "fixture",
+    "dirty": false,
+    "settings": {
+      "mapping": "Docs/architecture-independence/README.md section 4.3"
+    },
+    "limitations": [
+      "synthetic fixture, not extracted from a real twin"
+    ]
+  },
+  "components": [
+    {
+      "id": "ctl:checklist",
+      "kind": "dController",
+      "group": "concepts"
+    },
+    {
+      "id": "ctl:notify",
+      "kind": "dController",
+      "group": "concepts"
+    },
+    {
+      "id": "ctl:audit",
+      "kind": "dController",
+      "group": "concepts"
+    },
+    {
+      "id": "mc:Task",
+      "kind": "dModelClass",
+      "group": "state"
+    },
+    {
+      "id": "mc:Team",
+      "kind": "dModelClass",
+      "group": "state"
+    },
+    {
+      "id": "mc:Message",
+      "kind": "dModelClass",
+      "group": "state"
+    },
+    {
+      "id": "mc:AuditEntry",
+      "kind": "dModelClass",
+      "group": "state"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ctl:checklist",
+      "to": "mc:Task",
+      "kind": "dControllerControlsModel",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "checklist controls Task"
+        }
+      ]
+    },
+    {
+      "from": "ctl:checklist",
+      "to": "mc:Team",
+      "kind": "dControllerControlsModel",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "checklist controls Team"
+        }
+      ]
+    },
+    {
+      "from": "ctl:notify",
+      "to": "mc:Message",
+      "kind": "dControllerControlsModel",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "notify controls Message"
+        }
+      ]
+    },
+    {
+      "from": "ctl:audit",
+      "to": "mc:AuditEntry",
+      "kind": "dControllerControlsModel",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "audit controls AuditEntry"
+        }
+      ]
+    },
+    {
+      "from": "ctl:checklist",
+      "to": "ctl:notify",
+      "kind": "dActionKey",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "checklist calls notify.send directly"
+        }
+      ]
+    },
+    {
+      "from": "ctl:notify",
+      "to": "ctl:checklist",
+      "kind": "dActionKey",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "notify calls checklist.reopen when the team is empty"
+        }
+      ]
+    },
+    {
+      "from": "ctl:audit",
+      "to": "ctl:checklist",
+      "kind": "dActionKey",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "audit reads checklist state through a call"
+        }
+      ]
+    },
+    {
+      "from": "ctl:notify",
+      "to": "mc:Task",
+      "kind": "dControllerControlsModel",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "notify also writes Task.status (shared state)"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "from": "ctl:audit",
+      "target": "mc:Message",
+      "kind": "dControllerControlsModel",
+      "reason": "model note says audit 'may read messages'; no relationship modeled",
+      "evidence": [
+        {
+          "location": "checklist-twin.daf.json",
+          "detail": "note on ctl:audit"
+        }
+      ]
+    }
+  ]
+}
