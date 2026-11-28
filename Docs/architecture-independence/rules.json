@@ -17,7 +17,7 @@
      "statement": "No dependency cycle between components unless a policy exception names an owner, a rationale and an expiry date.",
      "check": "archgraph validate: cycle"},
     {"id": "DS-02", "input": "dsm", "severity": "error", "origin": "project",
-     "statement": "Dependencies go from a later layer to an earlier one in the policy's layer list.",
+     "statement": "Dependencies go to the same or an earlier layer in the policy's layer list.",
      "check": "archgraph validate: layer-order"},
     {"id": "DS-03", "input": "dsm", "severity": "note", "origin": "project",
      "statement": "An unresolved dependency is reported and never dropped.",

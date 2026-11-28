@@ -25,11 +25,12 @@ def check(concepts, sync_text, trace, graph=None):
             if missing:
                 found.append(("CS-03", f"{c['name']}.{a['name']} lacks {', '.join(missing)}"))
     if graph:  # a controller controlling a model class it does not own breaks CS-02 too
-        by_ctl = {c["controller"].split(":", 1)[1]: c["name"] for c in concepts["concepts"]}
+        name = lambda ref: ref.rsplit(":", 1)[-1]  # graph ids and concept refs join on the last part
+        by_ctl = {name(c["controller"]): c["name"] for c in concepts["concepts"]}
         for e in graph["edges"]:
             if e["kind"] == "dControllerControlsModel":
-                mc = "dModelClass:" + e["to"].split(":", 1)[1]
-                who = by_ctl.get(e["from"].split(":", 1)[1])
+                mc = "dModelClass:" + name(e["to"])
+                who = by_ctl.get(name(e["from"]))
                 if mc in owner and who != owner[mc]:
                     found.append(("CS-02", f"{e['from']} controls {mc}, which is state of {owner[mc]}"))
 
@@ -38,7 +39,11 @@ def check(concepts, sync_text, trace, graph=None):
     errors = lambda a: {x if isinstance(x, str) else x["code"] for x in a["errors"]}
     arg_names = lambda args: re.findall(r"(?:^|,)\s*(\w+)=", args)
     names = set()
-    for r in re.split(r"\n(?=rule )", sync_text)[1:]:
+    if not sync_text.startswith("synchronization 1\n"):
+        found.append(("SY-01", "the rule file does not start with the line `synchronization 1`"))
+    for r in re.split(r"\n(?=rule )", sync_text):
+        if not r.startswith("rule "):
+            continue  # the header and anything before the first rule
         rid = r.split()[1]
         names.add(rid)
         r = re.sub(r'"(?:[^"\\]|\\.)*"', '""', r)  # text inside literals is not a reference
@@ -112,6 +117,12 @@ if __name__ == "__main__":
             "rule notify-team-on-completion: teem is not an input of notify.send"], typo
         no_when = check(c, s.replace("  when checklist.complete ok\n  where", "  where"), t)
         assert ("SY-01", "rule notify-team-on-completion has no when clause") in no_when, no_when
+        no_header = check(c, s.replace("synchronization 1\n\n", "").replace("audit.record(", "audit.recrod(", 1), t)
+        assert [m for _, m in no_header] == [
+            "the rule file does not start with the line `synchronization 1`",
+            "rule audit-notification-sent: then audit.recrod is not a declared action"], no_header
+        g = json.loads(json.dumps(load(HERE / "dsm/cyclic.json")).replace("ctl:", "").replace("mc:", ""))
+        assert [r for r, _ in check(c, s, t, g)] == ["CS-02"]  # ids without a colon join whole
         print("ok: reference fixtures pass; cyclic.json breaks CS-02; a field typo and a missing when break SY-01")
     for rule, msg in found:
         print(f"{severity[rule]}: {rule}: {msg}")

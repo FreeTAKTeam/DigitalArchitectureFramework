@@ -200,6 +200,8 @@ archgraph frdp --matrix Docs/architecture-independence/fixtures/frdp/decoupled.j
 archgraph validate --graph Docs/architecture-independence/fixtures/dsm/cyclic.json --policy Docs/architecture-independence/fixtures/dsm/concept-policy.json --out out/cyclic.json
 ```
 
+The checker matches graph ids to the concepts file by the name after the last colon (`ctl:checklist` and `dController:checklist` are the same concept). An id with no colon is used whole. A graph whose ids share no names with the concepts file is not checked for CS-02.
+
 ## 9. Proposed Aphrodites section (not yet in the Aphrodites specification)
 
 The Aphrodites 3.0 specification is not extended before its first tests. This is the text proposed for it.
