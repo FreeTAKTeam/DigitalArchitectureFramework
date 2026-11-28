@@ -22,4 +22,4 @@ One step at a time, as Aphrodites is: build the step on a client framework, agai
 
 ## Rust implementation
 
-[DigitalRust — Dionysus UI Kit](https://github.com/FreeTAKTeam/DigitalRust/blob/docs/dionysus-ui-kit/docs/Dionysus_UI_Kit_Specification.md) is the proposed native Rust implementation, with Rune first and GPUI second. The physical technology choices and visual certification belong in DigitalRust, not the technology-neutral Dionysus specification. No conformance is claimed until the Filmology checks pass.
+[DigitalRust — Dionysus UI Kit](https://github.com/FreeTAKTeam/DigitalRust/blob/0be1662fec892ef7c0c4507643d066e4a14a6480/docs/Dionysus_UI_Kit_Specification.md) is the proposed native Rust implementation, with Rune first and GPUI second. The physical technology choices and visual certification belong in DigitalRust, not the technology-neutral Dionysus specification. No conformance is claimed until the Filmology checks pass.
