@@ -1,0 +1,2870 @@
+{
+  "schema_version": 1,
+  "metamodel": "DAF 6.3",
+  "source_shapes": "models/metamodels/daf/6.3/daf-shapes.ttl",
+  "source_shapes_sha256": "c55e7b386fa7ea2c9e4cb7149f8405c26e732979ad01255e46a0adfab4f3d97a",
+  "scope": "mandatory class-specific properties; relationship endpoint constraints excluded",
+  "provenance": "scenario starter values for future Sparx Enterprise Architect metamodel defaults, not measured EuroCom facts",
+  "properties": [
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIOperation__base_Operation",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIOperation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "GET /customers/{customerId}",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIOperation__consumes",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIOperation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "application/json",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIOperation__deprecated",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIOperation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "false",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIOperation__description",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIOperation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Retrieve a customer record by identifier.",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIOperation__hTTPMethod",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIOperation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "get",
+      "value_rule": "first allowed DAF value"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIOperation__produces",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIOperation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "application/json",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIOperation__relativePath",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIOperation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "/customers/{customerId}",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIOperation__schemes",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIOperation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "https",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIOperation__summary",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIOperation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Get customer",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIOperation__tags",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIOperation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "customer-service",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIParameter__allowEmptyValue",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIParameter",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "false",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIParameter__base_Parameter",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIParameter",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "customerId",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIParameter__collectionFormat",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIParameter",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "csv",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIParameter__location",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIParameter",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "path",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIParameter__required",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIParameter",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "true",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIResponse__Integer",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIResponse",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIResponse__base_Parameter",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIResponse",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "responseBody",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIResponse__default",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIResponse",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "200 success",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIResponse__examples",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIResponse",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "{\"customerId\":\"C-1001\"}",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPIResponse__headers",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPIResponse",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Content-Type: application/json",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPI__Full_Name",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPI",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "{element_name}",
+      "value_rule": "use the element's meaningful business name"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPI__basePath",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPI",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "/v1",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPI__contact",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPI",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/definition#ExternalClassifier_Contact_77AAD348",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPI__definitions",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPI",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "OpenAPI 3.1 component schemas",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPI__license",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPI",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Proprietary EuroCom demo license",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPI__parameters",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPI",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "customerId: string",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPI__responses",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPI",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "200 success; 400 invalid request; 503 unavailable",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPI__securityDefinitions",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPI",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "OAuth 2.0 bearer token",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPI__swagger",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPI",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "3.1.0",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dAPI__tags",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dAPI",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "customer-service",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dActor__ActorGoal",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dActor",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Complete {element_name} work within agreed service targets.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dActor__ActorTasks",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dActor",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Review assigned work, complete the action, and record the outcome.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dActor__ActorType",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dActor",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Human user",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dActor___FTEs",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dActor",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__ApplicationType",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Customer relationship management",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__BizCriticality",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__BizSatisfaction",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__Category",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Business application",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__Cost",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__ITSatisfaction",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__InvestmentStrategy",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Modernize through governed integration",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__LastStandardReviewDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "2026-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__NextStandardReviewDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "2027-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__Port",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "8443/TCP",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__RetireDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "2027-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dApplicationComponent__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dApplicationComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__Category",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Customer operations",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__LastStandardReviewDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "reference_class_iri": null,
+      "initial_value": "2026-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__NextStandardReviewDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "reference_class_iri": null,
+      "initial_value": "2027-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__ProcessCriticality",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Medium",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__ProcessType",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Internal operational process",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__ProcessVolumetrics",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "500 cases/month",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__RetireDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "reference_class_iri": null,
+      "initial_value": "2027-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__StandardCreationDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#date",
+      "reference_class_iri": null,
+      "initial_value": "{review_date}",
+      "value_rule": "supply a real date in the declared datatype"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__isAdopted",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__isDocumented",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__isEffective",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessProcess__isOptimized",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessProcess",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessService__Category",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Customer service",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessService__LastStandardReviewDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#date",
+      "reference_class_iri": null,
+      "initial_value": "2026-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessService__NextStandardReviewDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#date",
+      "reference_class_iri": null,
+      "initial_value": "2027-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessService__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessService__RetireDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#date",
+      "reference_class_iri": null,
+      "initial_value": "2027-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessService__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessUseCase__Extensions",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessUseCase",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "On validation failure, explain the issue and allow correction before retry.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessUseCase__GoalInContext",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessUseCase",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Complete {element_name} accurately within the agreed service window.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessUseCase__Level",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessUseCase",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "user goal",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessUseCase__MainSuccessScenario",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessUseCase",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Authorized actor starts {element_name}, the system validates the request, completes the action, and records the outcome.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessUseCase__OtherActors",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessUseCase",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Service operator and support team",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessUseCase__Precondition",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessUseCase",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "The actor is authenticated and the required service is available.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessUseCase__Scope",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessUseCase",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom customer and field service operations",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessUseCase__Trigger",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessUseCase",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "An authorized request to {element_name} is received.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dBusinessUseCase__isCore",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dBusinessUseCase",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__BusinessValue",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Improved service quality and lower delivery effort for {element_name}.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__Category",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Business capability",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__Cost",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#float",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__Criticality",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__IncrementSupplyChain",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Standardize handoffs between suppliers, operations, and customer teams.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__IncrementVertical",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Improve execution from policy through frontline delivery.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__Increments",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Current-state process and ownership are established.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__IncrementsToBe",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Automated handoffs and measurable service outcomes by Q4 2027.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__Risk",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dCapability__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDataEntity__Category",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDataEntity",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Operational data",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDataEntity__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDataEntity",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDataEntity__PrivacyClassification",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDataEntity",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Internal",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDataEntity__RetentionClassification",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDataEntity",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "3 years after last update",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDataEntity__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDataEntity",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDataEntity__isAccessible",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDataEntity",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDataEntity__isAccurate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDataEntity",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDataEntity__isTimely",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDataEntity",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDecision__Alternatives",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDecision",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Retain current approach; extend existing platform; implement a shared service.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDecision__Assumptions",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDecision",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Required integration capacity and security review are available during delivery.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDecision__Decision",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDecision",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Adopt a shared approach to customer and field service operations.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDecision__Implications",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDecision",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Assign an owner, update dependent interfaces, and verify migration in a controlled rollout.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDecision__Justification",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDecision",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "The selected approach reduces duplicate work and improves supportability.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDecision__Motivation",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDecision",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Improve reliability and time to change for customer and field service operations.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDecision__RelatedDecisions",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDecision",
+      "minimum_count": 1,
+      "maximum_count": null,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/model#dDecision",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDecision__Subject_Area",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDecision",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Customer And Field Service Operations",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDecision__Topic",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDecision",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "{element_name}",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDeploymentNode__ArchitectureType",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDeploymentNode",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "x86-64 virtual server",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDeploymentNode__CPU",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDeploymentNode",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "8 vCPU",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDeploymentNode__Disk",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDeploymentNode",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "1 TB SSD",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDeploymentNode__IP",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDeploymentNode",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "192.0.2.10",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDeploymentNode__OS",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDeploymentNode",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Ubuntu Server 24.04 LTS",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDeploymentNode__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDeploymentNode",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDeploymentNode__PublicIP",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDeploymentNode",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "198.51.100.10",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDeploymentNode__RAM",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDeploymentNode",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "32 GB",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dDeploymentNode__hostname",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dDeploymentNode",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "node01.example.test",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dEvent__Category",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dEvent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Business event",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dEvent__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dEvent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dEvent__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dEvent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dFeature__Author",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dFeature",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom product owner",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dFeature__Proofreader",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dFeature",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom architecture reviewer",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dFeature__isImplemented",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dFeature",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dGoal__Priority",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dGoal",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dGoal__Value_Goal",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dGoal",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Improve {element_name} by Q4 2027.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dGoal__Value_Name",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dGoal",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "{element_name}",
+      "value_rule": "derive from the named element's business meaning"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dGoal__Value_amount",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dGoal",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "15% improvement by Q4 2027",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dGoal__dAssumption",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dGoal",
+      "minimum_count": 1,
+      "maximum_count": null,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Funding and accountable owners remain available through Q4 2027.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dIPRange__CIDR",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dIPRange",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "192.0.2.0/24",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dIPRange__Public",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dIPRange",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "false",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dIPRange__ipRangeType",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dIPRange",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "subNetwork",
+      "value_rule": "first allowed DAF value"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__Benefit",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__Description",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Improve service delivery through supported digital workflows.",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__DetailedDescription",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Standardize handoffs, integrate key systems, and measure customer outcomes.",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__Impacted_Capability",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": null,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/model#dCapability",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__InitiativeDuration",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "12 months",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__Rank",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "1",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__RelatedProgram",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom 2027 service modernization",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__ability_to_Implement",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__finishDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "reference_class_iri": null,
+      "initial_value": "{review_date}",
+      "value_rule": "supply a real date in the declared datatype"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__kind",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Business and technology modernization",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__purpose",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Deliver {element_name} through simpler processes and supported digital services.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dInitiative__startDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dInitiative",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "reference_class_iri": null,
+      "initial_value": "{review_date}",
+      "value_rule": "supply a real date in the declared datatype"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dIssue__Author",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dIssue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dIssue__Responsible",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dIssue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Attribute__jSONtype",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Attribute",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/model#dJSON_Type",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__default",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "null",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__enum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "[]",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__exclusivemaximum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "false",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__exclusiveminimum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "false",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__maxItems",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "100",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__maxProperties",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "100",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__maximum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "100",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__maxlength",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "255",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__minItems",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "0",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__minProperties",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "0",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__minimum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "0",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__minlength",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "0",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__multipleof",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "1",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__pattern",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": ".*",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__required",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "[]",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_SchemaSubSet__uniqueItems",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_SchemaSubSet",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "false",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Schema__schema",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Schema",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "http://json-schema.org/draft-04/schema#",
+      "value_rule": "first allowed DAF value"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Schema__schemaFileName",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Schema",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "customer.schema.json",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Type__enum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Type",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "[]",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Type__exclusivemaximum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Type",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "false",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Type__exclusiveminimum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Type",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "false",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Type__maximum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Type",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "100",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Type__maxlength",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Type",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "255",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Type__minimum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Type",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Type__minlength",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Type",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Type__multipleof",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Type",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "1",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dJSON_Type__pattern",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dJSON_Type",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": ".*",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dLocation__AreaCode",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dLocation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "01",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dLocation__City",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dLocation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Paris",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dLocation__Country",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dLocation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "France",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dLocation__EmailID",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dLocation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "office@example.test",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dLocation__PhoneNumber",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dLocation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "+33 1 84 60 20 00",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dLocation__Province",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dLocation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Île-de-France",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dLocation__Street",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dLocation",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "1 Rue de Rivoli",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dLogicalAppComponent__isMeetingBusinessNeeds",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dLogicalAppComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dLogicalAppComponent__isMeetingFutureNeeds",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dLogicalAppComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dLogicalAppComponent__isUsable",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dLogicalAppComponent",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dMeasurementArea__Definition",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dMeasurementArea",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Groups measures that track {element_name} performance and outcomes.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dMeasurementCategory__Definition",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dMeasurementCategory",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Groups measures that track {element_name} performance and outcomes.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dMeasurementCategory__MeasurementArea",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dMeasurementCategory",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/model#dMeasurementArea",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dMeasurementGrouping__Definition",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dMeasurementGrouping",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Groups measures that track {element_name} performance and outcomes.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dMeasurementGrouping__MeasurementCategory",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dMeasurementGrouping",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/model#dMeasurementCategory",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dMeasurementIndicator__CurrentLevel",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dMeasurementIndicator",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "78",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dMeasurementIndicator__Definition",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dMeasurementIndicator",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Percentage of measured transactions meeting the agreed service target.",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dMeasurementIndicator__LastStandardReviewDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dMeasurementIndicator",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "reference_class_iri": null,
+      "initial_value": "2026-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dMeasurementIndicator__SatisfactionLevel",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dMeasurementIndicator",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "85",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dMeasurementIndicator__UnitOfMeasure",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dMeasurementIndicator",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "%",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dModelClass___metatype",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dModelClass",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Class",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dModelClass__child_order",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dModelClass",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "0",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dModelClass__display_value",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dModelClass",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "name",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dModelClass__initparams",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dModelClass",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "none",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dModelClass__is_searchable",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dModelClass",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dModelClass__is_soap",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dModelClass",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dModelClass__orderby",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dModelClass",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "name ascending",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dModelClass__parent_order",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dModelClass",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "0",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dModelClass__pk_name",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dModelClass",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "id",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dModelClass__table_name",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dModelClass",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "customer_record",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dNetwork__NetworkQuality",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dNetwork",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "99.95% monthly availability target",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dNetwork__NetworkType",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dNetwork",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "LAN",
+      "value_rule": "first allowed DAF value"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dObjective__Category",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dObjective",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Business outcome",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dObjective__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dObjective",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dObjective__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dObjective",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dObjective__finishDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dObjective",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#date",
+      "reference_class_iri": null,
+      "initial_value": "{review_date}",
+      "value_rule": "supply a real date in the declared datatype"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dOrganizationUnit__HeadCount",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dOrganizationUnit",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "25",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPhysicalService__Category",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPhysicalService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Application service",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPhysicalService__LastStandardReviewDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPhysicalService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#date",
+      "reference_class_iri": null,
+      "initial_value": "2026-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPhysicalService__NextStandardReviewDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPhysicalService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "2027-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPhysicalService__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPhysicalService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPhysicalService__RetireDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPhysicalService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "reference_class_iri": null,
+      "initial_value": "2027-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPhysicalService__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPhysicalService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPhysicalService__execution_mode",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPhysicalService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "synchronous request-response",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPhysicalService__port",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPhysicalService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "443/TCP",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPhysicalService__protocol",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPhysicalService",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "HTTPS",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPrinciple__Implications",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPrinciple",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Apply this principle during architecture review and delivery acceptance.",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPrinciple__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPrinciple",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/model#dStakeholder",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPrinciple__PrincipleID",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPrinciple",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "PR-001",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPrinciple__PrincipleMeasurement",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPrinciple",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/model#dMeasurementIndicator",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPrinciple__Priority",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPrinciple",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "1",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPrinciple__Rationale",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPrinciple",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Consistent design improves reliability and supportability.",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPrinciple__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPrinciple",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPrinciple__Statement",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPrinciple",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Use supported interfaces for system integration.",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPrinciple__Type",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPrinciple",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Architecture principle",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dProduct__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dProduct",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dProduct__Price",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dProduct",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EUR 6,000 per year",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dProduct__RetireDate",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dProduct",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "2027-09-26",
+      "value_rule": "example date; replace with the element's lifecycle date"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dProduct__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dProduct",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPublicCluster__NodeNum",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPublicCluster",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "2",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPublicCluster__configFile",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPublicCluster",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "cluster-config.yaml",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dPublicCluster__provider",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dPublicCluster",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "AWS",
+      "value_rule": "first allowed DAF value"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRequirement__Author",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRequirement",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom product owner",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRequirement__Priority",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRequirement",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRequirement__Proofreader",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRequirement",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom architecture reviewer",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRequirement__Status",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRequirement",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Proposed",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRequirement__Type",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRequirement",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Functional",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dResource___of_items",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dResource",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "1",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRisk__Likehood",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRisk",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Medium",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRisk__RiskStrategy",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRisk",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Mitigate",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRisk__Severity",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRisk",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Medium",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRole__Cost",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRole",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "60000 EUR/year",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRole__DegreeOfUtilisation",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRole",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "80% of available capacity",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRole__Owner",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRole",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom service owner",
+      "value_rule": "replace with the accountable owner for this element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRole__Source",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRole",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom reference architecture",
+      "value_rule": "replace with the actual source record"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRole__User",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRole",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "{element_name}",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRole___FTEs",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRole",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "1",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRole__isSkillsAvailable",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRole",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dRole__isSkillsDefined",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dRole",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dSkill__SkillCategory",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dSkill",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Technical",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dSkill__SkillLevel",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dSkill",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Intermediate",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dStakeholder__Attitude",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dStakeholder",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Supportive",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dStakeholder__Knowledge",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dStakeholder",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Working knowledge of the affected service",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dStakeholder__Legitimacy",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dStakeholder",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "High",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dStakeholder__Power",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dStakeholder",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Medium",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dStakeholder__RACI",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dStakeholder",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Consulted",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dStakeholder__Urgency",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dStakeholder",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Medium",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dStakeholder__role",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dStakeholder",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/model#dRole",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dSystem__config",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dSystem",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Linux x86-64",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dSystem__plattform",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dSystem",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Linux x86-64",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dTable__Database",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dTable",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "EuroCom operational database",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dUserStory__EstimatedEffort",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dUserStory",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Given an authenticated user and available service, when the request is submitted, then the action is recorded and a clear result is returned.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dUserStory__StoryDetails",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dUserStory",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/definition#ExternalClassifier_Story_0561D5D1",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dUserStory__TestScenario",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dUserStory",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Given an authenticated user and available service, when the request is submitted, then the action is recorded and a clear result is returned.",
+      "value_rule": "demo starter; adapt to the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValueRef__Icon",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValueRef",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "default-value-icon",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValueRef___Image",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValueRef",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "default-value-icon",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValueRef__reference_value",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValueRef",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": null,
+      "reference_class_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "initial_value": "{selected_existing_resource_iri}",
+      "value_rule": "select an existing resource of the required class"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValueStream__Criticality",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValueStream",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "High",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValueStream__entrance_criteria",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValueStream",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValueStream__exit_criteria",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValueStream",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#int",
+      "reference_class_iri": null,
+      "initial_value": 1,
+      "value_rule": "replace with a measured or scenario-specific quantity"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValueStream__is_Decomposed",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValueStream",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue__Icon",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "default-value-icon",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue___Image",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "default-value-icon",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue__app_data_type",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "string",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue__column_name",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "value",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue__db_data_type",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "VARCHAR(255)",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue__display_type",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "text",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue__input_type",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "text",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue__is_editable",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+      "reference_class_iri": null,
+      "initial_value": false,
+      "value_rule": "review for this element before use"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue__restrictions_description",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "Maximum 255 characters.",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue__restrictions_match",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": ".*",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dValue__restrictions_not_match",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dValue",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "none",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dVolume__MounthPath",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dVolume",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "/monthly",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dVolume__name",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dVolume",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "{element_name}",
+      "value_rule": "use the element's meaningful business name"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#dVolume__subPath",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dVolume",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "/volumes",
+      "value_rule": "standard DAF 6.3 demo starter; review for the named element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#id",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dElement",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "{new_element_uuid}",
+      "value_rule": "generate a unique identifier per element"
+    },
+    {
+      "property_iri": "https://freetakteam.github.io/DAF/property#name",
+      "concept_iri": "https://freetakteam.github.io/DAF/model#dElement",
+      "minimum_count": 1,
+      "maximum_count": 1,
+      "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+      "reference_class_iri": null,
+      "initial_value": "{element_name}",
+      "value_rule": "use the element's meaningful business name"
+    }
+  ]
+}
