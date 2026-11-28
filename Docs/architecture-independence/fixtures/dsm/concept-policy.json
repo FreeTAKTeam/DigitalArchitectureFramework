@@ -1,0 +1,53 @@
+{
+  "schema": "archgraph/policy/v1",
+  "scope": {
+    "include": [
+      "*"
+    ],
+    "edge_kinds": [
+      "dControllerControlsModel",
+      "dActionKey",
+      "sync-when",
+      "sync-then"
+    ]
+  },
+  "layers": [
+    {
+      "name": "state",
+      "members": [
+        "mc:*"
+      ]
+    },
+    {
+      "name": "concepts",
+      "members": [
+        "ctl:*"
+      ]
+    },
+    {
+      "name": "coordination",
+      "members": [
+        "sync:*"
+      ]
+    }
+  ],
+  "layer_rule": {
+    "severity": "error",
+    "allow_same_layer": true,
+    "unlayered": "warning"
+  },
+  "rules": [
+    {
+      "id": "CS-01-concepts-independent",
+      "effect": "forbid",
+      "from": "ctl:*",
+      "to": "ctl:*",
+      "severity": "error",
+      "rationale": "a concept never calls another concept; coordination goes through synchronization rules (spec 5.1)"
+    }
+  ],
+  "cycles": {
+    "severity": "error"
+  },
+  "exceptions": []
+}

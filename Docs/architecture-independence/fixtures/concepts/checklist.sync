@@ -1,0 +1,25 @@
+synchronization 1
+
+rule audit-notification-sent 1
+  trace dActionKey:notify-audit-sent
+  when notify.send ok
+  then audit.record(subject=output.task, entry="notification sent")
+  retries 1
+
+rule audit-task-completed 1
+  trace dActionKey:checklist-audit-completed
+  when checklist.complete ok
+  then audit.record(subject=output.task, entry="task completed")
+  retries 1
+
+rule notify-team-on-completion 1
+  trace dActionKey:checklist-notify-completed
+  when checklist.complete ok
+  where notify.has_members(team=output.team) = true
+  then notify.send(team=output.team, task=output.task, text="Task completed")
+  retries 2
+
+rule reopen-when-team-empty 1
+  trace dActionKey:notify-checklist-no-members
+  when notify.send err no_members
+  then checklist.reopen(task=input.task)

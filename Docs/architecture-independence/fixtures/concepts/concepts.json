@@ -1,0 +1,48 @@
+{
+  "schema": "daf-independence/concepts/v1",
+  "daf": "7.0.0 Beta 7",
+  "concepts": [
+    {
+      "name": "checklist",
+      "controller": "dController:checklist",
+      "state": ["dModelClass:Task", "dModelClass:Team"],
+      "actions": [
+        {"name": "complete", "input": {"task": "string"}, "output": {"task": "string", "team": "string"},
+         "errors": ["unknown_task", "already_complete"],
+         "pre": "Task(task) exists and Task.status != complete",
+         "post": "Task.status = complete; no other Task changed"},
+        {"name": "reopen", "input": {"task": "string"}, "output": {"task": "string"},
+         "errors": ["unknown_task"],
+         "pre": "Task(task) exists",
+         "post": "Task.status = open"}
+      ],
+      "queries": []
+    },
+    {
+      "name": "notify",
+      "controller": "dController:notify",
+      "state": ["dModelClass:Message"],
+      "actions": [
+        {"name": "send", "input": {"team": "string", "task": "string", "text": "string"},
+         "output": {"task": "string", "message": "string"},
+         "errors": ["no_members", {"code": "transport_busy", "retryable": true}],
+         "pre": "text is not empty",
+         "post": "exactly one Message added for (team, task)"}
+      ],
+      "queries": [{"name": "has_members", "input": {"team": "string"}, "output": "bool"}]
+    },
+    {
+      "name": "audit",
+      "controller": "dController:audit",
+      "state": ["dModelClass:AuditEntry"],
+      "actions": [
+        {"name": "record", "input": {"subject": "string", "entry": "string"}, "output": {"id": "string"},
+         "errors": [{"code": "store_busy", "retryable": true}],
+         "pre": "entry is not empty",
+         "post": "exactly one AuditEntry appended; existing entries unchanged"}
+      ],
+      "queries": []
+    }
+  ],
+  "policy": {"max_depth": 8, "max_steps": 256, "ledger": "durable, committed with the concept's state change"}
+}

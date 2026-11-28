@@ -1,0 +1,87 @@
+{
+  "schema": "archgraph/frdp/v1",
+  "frs": [
+    {
+      "id": "FR1",
+      "name": "Record that a checklist task is complete (dRequirement:REQ-CL-01)"
+    },
+    {
+      "id": "FR2",
+      "name": "Tell the team that a task is complete (dRequirement:REQ-CL-02)"
+    },
+    {
+      "id": "FR3",
+      "name": "Keep an audit trail of task changes (dRequirement:REQ-CL-03)"
+    }
+  ],
+  "dps": [
+    {
+      "id": "DP1",
+      "name": "Checklist concept (dController:checklist)"
+    },
+    {
+      "id": "DP2",
+      "name": "Notification concept (dController:notify)"
+    },
+    {
+      "id": "DP3",
+      "name": "Audit concept (dController:audit)"
+    }
+  ],
+  "cells": [
+    {
+      "fr": "FR1",
+      "dp": "DP1",
+      "value": "x",
+      "evidence": "paired DP"
+    },
+    {
+      "fr": "FR1",
+      "dp": "DP2",
+      "value": "0",
+      "evidence": "reviewed: no effect"
+    },
+    {
+      "fr": "FR1",
+      "dp": "DP3",
+      "value": "0",
+      "evidence": "reviewed: no effect"
+    },
+    {
+      "fr": "FR2",
+      "dp": "DP1",
+      "value": "x",
+      "evidence": "the notification needs the completed task's team"
+    },
+    {
+      "fr": "FR2",
+      "dp": "DP2",
+      "value": "x",
+      "evidence": "paired DP"
+    },
+    {
+      "fr": "FR2",
+      "dp": "DP3",
+      "value": "0",
+      "evidence": "reviewed: no effect"
+    },
+    {
+      "fr": "FR3",
+      "dp": "DP1",
+      "value": "0",
+      "evidence": "reviewed: no effect"
+    },
+    {
+      "fr": "FR3",
+      "dp": "DP2",
+      "value": "?",
+      "evidence": "not reviewed: whether audit reads notification state at run time"
+    },
+    {
+      "fr": "FR3",
+      "dp": "DP3",
+      "value": "x",
+      "evidence": "paired DP"
+    }
+  ]
+}
