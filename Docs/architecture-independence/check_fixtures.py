@@ -14,25 +14,24 @@ HERE = Path(__file__).parent / "fixtures"
 
 def check(concepts, sync_text, trace, graph=None):
     found = []  # (rule, message)
+    name = lambda ref: ref.rsplit(":", 1)[-1]  # graph ids and concept refs join on the last part
     owner = {}
     for c in concepts["concepts"]:
         for mc in c["state"]:
-            if mc in owner:
-                found.append(("CS-02", f"{mc} is state of both {owner[mc]} and {c['name']}"))
-            owner[mc] = c["name"]
+            if name(mc) in owner:
+                found.append(("CS-02", f"{mc} is state of both {owner[name(mc)]} and {c['name']}"))
+            owner[name(mc)] = c["name"]
         for a in c["actions"]:
             missing = [k for k in ("input", "output", "errors", "pre", "post") if k not in a]
             if missing:
                 found.append(("CS-03", f"{c['name']}.{a['name']} lacks {', '.join(missing)}"))
     if graph:  # a controller controlling a model class it does not own breaks CS-02 too
-        name = lambda ref: ref.rsplit(":", 1)[-1]  # graph ids and concept refs join on the last part
         by_ctl = {name(c["controller"]): c["name"] for c in concepts["concepts"]}
         for e in graph["edges"]:
             if e["kind"] == "dControllerControlsModel":
-                mc = "dModelClass:" + name(e["to"])
-                who = by_ctl.get(name(e["from"]))
-                if mc in owner and who != owner[mc]:
-                    found.append(("CS-02", f"{e['from']} controls {mc}, which is state of {owner[mc]}"))
+                mc = name(e["to"])
+                if mc in owner and by_ctl.get(name(e["from"])) != owner[mc]:
+                    found.append(("CS-02", f"{e['from']} controls {e['to']}, which is state of {owner[mc]}"))
 
     spec = {(c["name"], a["name"]): a for c in concepts["concepts"] for a in c["actions"]}
     queries = {(c["name"], q["name"]): q for c in concepts["concepts"] for q in c["queries"]}
@@ -123,6 +122,10 @@ if __name__ == "__main__":
             "rule audit-notification-sent: then audit.recrod is not a declared action"], no_header
         g = json.loads(json.dumps(load(HERE / "dsm/cyclic.json")).replace("ctl:", "").replace("mc:", ""))
         assert [r for r, _ in check(c, s, t, g)] == ["CS-02"]  # ids without a colon join whole
+        bare = json.loads(json.dumps(c).replace('"dModelClass:', '"'))
+        assert [r for r, _ in check(bare, s, t, load(HERE / "dsm/cyclic.json"))] == ["CS-02"]  # bare state names
+        twice = json.loads(json.dumps(c).replace('"dModelClass:Message"', '"mc:Task"'))
+        assert [r for r, _ in check(twice, s, t)] == ["CS-02"]  # Task in two concepts, written two ways
         print("ok: reference fixtures pass; cyclic.json breaks CS-02; a field typo and a missing when break SY-01")
     for rule, msg in found:
         print(f"{severity[rule]}: {rule}: {msg}")
