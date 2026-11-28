@@ -1,6 +1,6 @@
 # Aphrodites 3.0: certification sheet for step 1, "Run"
 
-**Status:** second version, 26 November 2026, for Filmology revision 2. Every rule of step 1 now has a case. Not used on any framework yet.
+**Status:** second version, 26 November 2026, for Filmology revision 2. Revision 3 adds public finds and an event for clients, and changes nothing this sheet checks. Every rule of step 1 now has a case. Not used on any framework yet.
 
 One sheet is filled in for each framework of version 3. The same rows also record what the frameworks of versions 1 and 2 do, so that the change between the versions can be read rule by rule. Those two columns carry no verdict: wCMF and DigitalPy were built for their own versions and are not expected to comply with this one.
 

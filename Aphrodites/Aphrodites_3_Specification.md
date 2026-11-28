@@ -317,7 +317,7 @@ Keep events small. On a Reticulum network one LXMF message in a single packet ca
 |---|---|
 | 2.11 | A setting has a name, a type and a default. A value of the wrong type is refused when the component starts, not when the setting is first used. |
 | 2.12 | A secret setting never appears in logs, answers or reports. |
-| 2.13 | Before a method runs, the framework asks an access filter whether the caller may perform the operation. If not, the request is refused as not allowed and the method does not run. As long as no permission is configured, every public operation is allowed, and the framework says that the component is unrestricted. |
+| 2.13 | Before a method runs, the framework asks an access filter whether the caller may perform the operation. If not, the request is refused as not allowed and the method does not run. As long as no permission is configured, every public operation is allowed, and the framework says that the component is unrestricted. The framework also answers a caller which public operations it may perform, so that a client offers only those. The answer helps a client; the filter still decides each request. |
 
 Who holds a permission is a matter for the deployment. The permissions themselves come from the generator, one for each public operation (rule G5).
 
@@ -336,13 +336,13 @@ Such a relationship keeps what the model says, like any other (1.4). Because onl
 3. Follow an action key from a controller of one component to a public operation of another. The target method runs. With another action, another key applies or none does.
 4. Publish an event inside a request that then fails. No subscriber receives it.
 5. Publish an event on one machine with a subscriber on another. It arrives with the same identifier, source, type, time and data. Deliver it a second time: the receiver recognises the repeat.
-6. With no permission configured, call a public operation. It is allowed, and the framework lists the component as unrestricted. Give the permission to one caller and call as another: the answer is "not allowed" and the method did not run.
+6. With no permission configured, call a public operation. It is allowed, and the framework lists the component as unrestricted. Give the permission to one caller and call as another: the answer is "not allowed" and the method did not run. Ask, as each caller, which operations it may perform: the first is told it may, the second is not.
 7. Give a setting a value of the wrong type. The component refuses to start. List the settings: a secret is not shown.
 8. Run the scenario of the policy-inquiry reference. A policy stores the owner and the identifier of its holder, and no value of the customer. A change made at the owner is seen through the relationship. With the owner removed, the answer is a failure, not "not found".
 
 ### Settled and assumption
 
-- **Settled:** components installed at run time, the manifest, publish and subscribe, and the access filter come from DigitalPy and the book. The owner's decisions: runtime install is part of 3.0; application flow follows action keys, which can stand for service endpoints; with nothing configured a component is open and says so; events between machines as rules 2.9 and 2.10 state them; information has one owner, and other components refer to it (section 2).
+- **Settled:** components installed at run time, the manifest, publish and subscribe, and the access filter come from DigitalPy and the book. The owner's decisions: runtime install is part of 3.0; application flow follows action keys, which can stand for service endpoints; with nothing configured a component is open and says so; a caller can ask which operations it may perform (28 November 2026, for clients); events between machines as rules 2.9 and 2.10 state them; information has one owner, and other components refer to it (section 2).
 - **Assumption:** the wording of rule 2.14, and its last sentence on an owner that cannot be reached. The policy-inquiry reference shows the rule, but it is not built, and open decision 11 lists what is not settled. When exactly an event is delivered. Rules 2.9 and 2.10 were checked against the Reticulum manual and the LXMF code of Fabric, not against a running network. How a generator learns a key's `decorator`, which is not yet in the profile file or the metamodel.
 
 ## 9. Step 3: Identify
@@ -528,7 +528,7 @@ The long drafts specified the following. None of it is needed to build the seven
 - A trace span around every operation.
 - A report for every single execution of an operation. Outcomes are counted, and the counts are measures.
 - A separate "undo" of a change, and names for how far a component is behind the twin.
-- Applications other than servers, and with them views and the attaching of a view to a controller by an action key.
+- Applications other than servers, and with them views and the attaching of a view to a controller by an action key. Clients are the subject of a companion specification, Dionysus, in draft.
 
 ## 15. Open decisions
 

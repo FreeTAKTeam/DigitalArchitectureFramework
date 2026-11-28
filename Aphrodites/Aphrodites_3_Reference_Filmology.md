@@ -1,6 +1,8 @@
-# Aphrodites 3.0: reference application "Filmology", revision 2
+# Aphrodites 3.0: reference application "Filmology", revision 3
 
-**Status:** revision 2, 26 November 2026. It adds three cases to revision 1, so that every rule of step 1 can be decided: a value reference, an action key and a rule that makes two changes. They are steps 15 to 20 of the scenario; steps 1 to 14 are unchanged. The three cases have not been run.
+**Status:** revision 3, 28 November 2026. It adds public finds and one event, so that a client can be built on Filmology (the companion client specification). The scenario of section 6 is unchanged.
+
+**Revision 2,** 26 November 2026. It adds three cases to revision 1, so that every rule of step 1 can be decided: a value reference, an action key and a rule that makes two changes. They are steps 15 to 20 of the scenario; steps 1 to 14 are unchanged. The three cases have not been run.
 
 **History:** revision 1 was approved by the owner on 24 November 2026 as the reference for a generator. It changes the source model in five places. The approved input a generator runs from is not written yet.
 
@@ -31,6 +33,13 @@ Added in revision 2:
 | 6 | The value reference `directorName` on Movie | To exercise a value reference |
 | 7 | One action key from MovieController to CatalogueController, and the operation that uses it | To exercise an action between controllers |
 | 8 | A second rule that makes two changes, and a limit on the length of `alias` | To exercise a rule whose changes are kept together or not at all |
+
+Added in revision 3, approved by the owner on 28 November 2026:
+
+| # | Added | Why |
+|---|---|---|
+| 9 | A public find for movies, dates, directors and actors | A client lists entities through public operations only |
+| 10 | The event `movie_changed` | A client sees changes made elsewhere |
 
 ## 3. Entity types
 
@@ -69,8 +78,18 @@ A movie needs exactly one primary poster, one release date and one director. All
 
 | Controller | Public operations |
 |---|---|
-| MovieController | Create, read, update and delete a movie; add an actor to a movie's cast; remove one; set and clear a movie's premiere date; read the director of a movie (`read_movie_director`) |
-| CatalogueController | Create, read, update and delete a date, a director and an actor |
+| MovieController | Create, read, update and delete a movie; find movies by their values or by a related entity (`find_movies`); add an actor to a movie's cast; remove one; set and clear a movie's premiere date; read the director of a movie (`read_movie_director`) |
+| CatalogueController | Create, read, update and delete a date, a director and an actor; find each of them by its values or by a related entity (`find_dates`, `find_directors`, `find_actors`) |
+
+A find is the storage operation of the specification's rule 1.8, offered as a public operation. Step 8 of the scenario reads the movies of a director with `find_movies`.
+
+One event, published by MovieController:
+
+| Field | Value |
+|---|---|
+| Type | `movie_changed` |
+| When | A movie is created, changed or deleted, once its request's changes are stored (specification, rule 2.7) |
+| Data | The movie's identifier only. A subscriber reads the movie again if it needs its values |
 
 One action key, from MovieController to CatalogueController:
 
@@ -149,4 +168,4 @@ Rule 1.19 does not say whether the runtime change of step 20 is itself stored. W
 | Action from one controller to another, by an action key | 17 |
 | A rule with two changes: both kept, or neither | 18, 19, 20 |
 
-Not covered: abstract types, read-only values, events, settings and access. The checks of steps 1 and 2 in the specification cover most of them.
+Not covered: abstract types, read-only values, events, settings and access. The event `movie_changed` is declared for clients, and the scenario does not check it. The checks of steps 1 and 2 in the specification cover most of them.
