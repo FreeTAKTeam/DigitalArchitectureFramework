@@ -1,6 +1,6 @@
 # Migrating models to DAF 7.0
 
-This file records every change a DAF model must go through to reach the current version, **DAF 7.0.0 Beta 6**, and the rule for converting each one. A migrator (for example Dafrion's) should be able to apply it without guessing. Dafrion implements these rules in its `dafrion-metamodel` crate, against the pinned export `models/metamodels/daf/7.0.0-beta.4`; its README there lists, for each rule, whether it converts a value or only flags it for review.
+This file records every change a DAF model must go through to reach the current version, **DAF 7.0.0 Beta 7**, and the rule for converting each one. A migrator (for example Dafrion's) should be able to apply it without guessing. Dafrion implements these rules in its `dafrion-metamodel` crate, against the pinned export `models/metamodels/daf/7.0.0-beta.4`; its README there lists, for each rule, whether it converts a value or only flags it for review.
 
 **Principle: nothing is guessed.** A value that cannot be converted stays unknown and produces a diagnostic with the element, the property, the original value and the reason. Every diagnostic is listed in a migration report.
 
@@ -156,6 +156,20 @@ Beta 6 adds business rules and lets model classes carry their full UML content. 
 
 * `dRule` (Rule): a business rule, a precise condition or constraint enforced at one point in an application. It is a stereotyped UML operation, with visibility package, of the `dController` that enforces it; the controller is the rule set. Its properties are `RuleKind` (`dRuleKind`: Production, Integrity, Derivation, Reaction), `Statement` (the rule in plain language), `SourceEvidence` (where it was found in existing code) and `Certainty` (`dRuleCertainty`: Explicit, Inferred). Its inputs and result are the operation's own parameters and return type.
 * `dModelClass` extends the UML Class (`ExtendsMetaclass = true`): in the semantic model it is a subclass of `uml:Class` from `technology/rdf/DAF-uml.ttl`, so its instances keep their attributes, operations, generalizations and association ends.
+
+---
+
+## Part 6: DAF 7.0.0 Beta 6 to 7.0.0 Beta 7
+
+Beta 7 gives the Action Key relationship five properties and adds role names to association ends. Concepts, relationship types and enumerations are unchanged: 78 concepts, 118 relationship types and 44 enumerations. It is **breaking only for models with action keys**: a Beta 6 model without a `dActionKey` is a valid Beta 7 model.
+
+### 6.1 Changed rules and meanings
+
+* `dActionKey` gains `action`, `method`, `context`, `config` and `decorator`, each a string with multiplicity [1..1]. By their descriptions, an empty `action` or `context` means any, and an empty `method` means the operation takes the action's name. The descriptions do not say what an empty `config` or `decorator` means; read it as none set. **Rule:** for each `dActionKey` of a Beta 6 model, write each of the five properties it lacks as an empty string. Nothing else is guessed, so a missing value always becomes "any", never a made-up action or method.
+
+### 6.2 New, no migration needed
+
+* `uml:sourceRole` and `uml:targetRole` (in `technology/rdf/DAF-uml.ttl`, version 1.1.0): the role name of the source end and of the target end of an association between two UML classes. The M1 exporter writes each one when the end has a role name in the source model. A model exported before Beta 7 has neither; export it again to add them. The same names are still written as provenance in `dafi:sourceClientRole` and `dafi:sourceSupplierRole`.
 
 ---
 

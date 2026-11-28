@@ -15,7 +15,7 @@
     a owl:Ontology ;
     dcterms:title "DAF UML Class vocabulary" ;
     dcterms:description "UML 2.5 Class features (attributes, operations, parameters, generalization, association ends) that DAF concepts extending the UML Class metaclass carry in M1 exports." ;
-    owl:versionInfo "1.0.0" .
+    owl:versionInfo "1.1.0" .
 
 # ---------------------------------------------------------------------
 # Classes
@@ -142,6 +142,8 @@ uml:sourceAggregation  a owl:DatatypeProperty ; rdfs:label "source aggregation" 
 uml:targetAggregation  a owl:DatatypeProperty ; rdfs:label "target aggregation"  ; rdfs:comment "none, shared or composite." ; rdfs:domain uml:Association ; rdfs:range xsd:string .
 uml:sourceNavigability a owl:DatatypeProperty ; rdfs:label "source navigability" ; rdfs:domain uml:Association ; rdfs:range xsd:string .
 uml:targetNavigability a owl:DatatypeProperty ; rdfs:label "target navigability" ; rdfs:domain uml:Association ; rdfs:range xsd:string .
+uml:sourceRole         a owl:DatatypeProperty ; rdfs:label "source role"         ; rdfs:comment "Role name of the source end, as in the source model." ; rdfs:domain uml:Association ; rdfs:range xsd:string .
+uml:targetRole         a owl:DatatypeProperty ; rdfs:label "target role"         ; rdfs:comment "Role name of the target end, as in the source model." ; rdfs:domain uml:Association ; rdfs:range xsd:string .
 
 # ---------------------------------------------------------------------
 # SHACL
