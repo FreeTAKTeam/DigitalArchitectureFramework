@@ -12,7 +12,7 @@ A film catalogue: movies, people (actors, directors), genres, languages, release
 
 | Content | Count |
 |---|---|
-| Nodes (`daf:dNode`) | 30 |
+| Model classes (`daf:dModelClass`) | 30 |
 | Values (`daf:dValue`) | 39 |
 | Value refs (`daf:dValueRef`) | 5 |
 | Object properties (associations) | 23 |
@@ -25,7 +25,7 @@ Namespace: `https://freetakteam.github.io/DAF/referenceModels/filmology#` (prefi
 
 | Chronos (EA XMI) | Ontology |
 |---|---|
-| Class with `ChiNode` (including `ChiManyToMany` link classes) | `owl:Class` that is also an instance of `daf:dNode` (OWL 2 punning) |
+| Class with `ChiNode` (including `ChiManyToMany` link classes) | `owl:Class` that is also an instance of `daf:dModelClass` (OWL 2 punning) |
 | Attribute with `ChiValue` | `owl:DatatypeProperty`, instance of `daf:dValue`, named `<Class>_<attribute>` |
 | Attribute with `ChiValueRef` | `owl:DatatypeProperty`, instance of `daf:dValueRef` |
 | Association with `ChiAssociation` | one `owl:ObjectProperty` per navigable end, named `<FromClass>_<role>` or `<FromClass>_has<ToClass>`; `owl:inverseOf` when bi-directional |
@@ -39,9 +39,6 @@ Namespace: `https://freetakteam.github.io/DAF/referenceModels/filmology#` (prefi
 | EA GUIDs | `dafm:eaGuid` |
 
 Not converted: diagrams, the per-object audit tags (`created`, `creator`, `last_editor`, `modified`, `rsa_guid`) and the `ChiBase` stereotype, which only carries those audit tags.
-
-`daf:dNode` comes from the DAF profile ([profile/DAFProfile31.xml](../profile/DAFProfile31.xml)) and is not yet part of the generated DAF 7.0 semantic model. Until it is, each reference model declares it as a subclass of `daf:DAFBase` and `uml:Class`.
-
 ## Regenerating
 
 The converter has no dependencies beyond Python 3:

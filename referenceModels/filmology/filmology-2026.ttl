@@ -18,24 +18,13 @@
     owl:imports <https://freetakteam.github.io/DAF/ontology> ;
     owl:versionInfo "7.0.0 Beta 7" ;
     dcterms:title "Filmology reference model 2026" ;
-    dcterms:description "Domain ontology converted from a Chronos UML model (Enterprise Architect XMI 2.1). Chronos ChiNode classes are DAF dNode; ChiValue and ChiValueRef attributes are DAF dValue and dValueRef." ;
+    dcterms:description "Domain ontology converted from a Chronos UML model (Enterprise Architect XMI 2.1). Chronos ChiNode classes are DAF dModelClass; ChiValue and ChiValueRef attributes are DAF dValue and dValueRef." ;
     dcterms:source "Filmology2026.xmi.xml" ;
-    dcterms:created "2026-12-01T12:49:42"^^xsd:dateTime ;
+    dcterms:created "2026-12-01T12:55:03"^^xsd:dateTime ;
     dafi:dafVersion "7.0.0 Beta 7" ;
     dafi:exporterVersion "1.0.0" ;
     dafi:sourceProfile "Chronos" ;
     dafi:rootPackage m:package_model .
-
-# ---------------------------------------------------------------------
-# dNode: Chronos node type. It comes from the DAF profile (profile/DAFProfile31.xml)
-# and is not yet part of the generated DAF 7.0 semantic model, so it is declared here.
-# ---------------------------------------------------------------------
-daf:dNode
-    a owl:Class ;
-    rdfs:label "Node" ;
-    skos:notation "dNode" ;
-    rdfs:comment "A Node type used in Chronos. Nodes and Values define the application data model." ;
-    rdfs:subClassOf daf:DAFBase, uml:Class .
 
 dafi:Package a owl:Class ; rdfs:label "Model package" .
 
@@ -199,11 +188,11 @@ m:package_wcmf_CA68B6AB3B74
     dafm:eaGuid "{2C186710-4495-4835-9B14-CA68B6AB3B74}" .
 
 # ---------------------------------------------------------------------
-# Nodes (Chronos ChiNode -> DAF dNode)
+# Model classes (Chronos ChiNode -> DAF dModelClass)
 # ---------------------------------------------------------------------
 
 m:Actor
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Actor" ;
     rdfs:subClassOf m:Person ;
     dafi:containedInPackage m:package_model ;
@@ -223,7 +212,7 @@ m:Actor
     dafm:eaGuid "{871EEEEC-08BA-4c0b-B402-C23E06032D8E}" .
 
 m:Date
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Date" ;
     rdfs:comment "this Class represents the Date where the movie was released." ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Date_year ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -244,7 +233,7 @@ m:Date
     dafm:eaGuid "{15DBC363-EAE2-482e-A41D-54E8ADCC38D9}" .
 
 m:Director
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Director" ;
     rdfs:comment "A director is the person that cohordinates the Movie." ;
     rdfs:subClassOf m:Person ;
@@ -265,7 +254,7 @@ m:Director
     dafm:eaGuid "{3CAB5D6C-A926-46e4-A4B8-79C439FC6D2F}" .
 
 m:EntityBase
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "EntityBase" ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:EntityBase_created ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ; owl:onProperty m:EntityBase_Mario ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
@@ -291,7 +280,7 @@ m:EntityBase
     dafm:eaGuid "{A0904FEE-8921-4bda-9E1B-E2BB743ACF90}" .
 
 m:EntityBaseExtended
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "EntityBaseExtended" ;
     rdfs:comment "this is an abstract class with the fields name and description." ;
     rdfs:subClassOf m:EntityBase ;
@@ -315,7 +304,7 @@ m:EntityBaseExtended
     dafm:eaGuid "{E24C2E89-5385-4e39-AF91-25BE8340A38B}" .
 
 m:Genre
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Genre" ;
     rdfs:comment "the genre of the Movie (e.g. \"Fantasy\" of \"Action\")" ;
     rdfs:subClassOf m:EntityBaseExtended ;
@@ -336,7 +325,7 @@ m:Genre
     dafm:eaGuid "{77C920B6-F797-449d-A383-194A005DC89F}" .
 
 m:Image
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Image" ;
     rdfs:comment "this Class represents the abstract idea of an image." ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Image_fileName ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -358,7 +347,7 @@ m:Image
     dafm:eaGuid "{CAF57ED9-FBB1-4a45-9139-CC1505B70E3F}" .
 
 m:Language
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Language" ;
     rdfs:comment "this Class represents the original language of the movie." ;
     rdfs:subClassOf m:EntityBaseExtended ;
@@ -380,7 +369,7 @@ m:Language
     dafm:eaGuid "{B17DE119-EBB2-4ff0-BAB0-E21092A70A1F}" .
 
 m:Movie
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Movie" ;
     rdfs:comment "A movie is a visual reppresentation made in a special date where actors play." ;
     rdfs:subClassOf m:EntityBaseExtended ;
@@ -412,7 +401,7 @@ m:Movie
     dafm:eaGuid "{28598EFB-B194-4402-B49A-B1996B49DD6E}" .
 
 m:NMActorMovie
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "NMActorMovie" ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:NMActorMovie_hasActor ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Actor ] ;
     dafi:containedInPackage m:package_model ;
@@ -426,7 +415,7 @@ m:NMActorMovie
     dafm:eaGuid "{E0FE4EAC-85F6-4711-AFD0-DE72DD9B93D0}" .
 
 m:Person
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Person" ;
     rdfs:comment "this abstract Classrepresents any Human being present in this domain." ;
     rdfs:subClassOf m:EntityBaseExtended ;
@@ -452,7 +441,7 @@ m:Person
     dafm:eaGuid "{27F47B6A-39A1-4b10-B0C8-789D05282A42}" .
 
 m:Poster
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Poster" ;
     rdfs:comment "this Classrepresentstheabstract idea of a poster, an imagerepresentinga movie" ;
     rdfs:subClassOf m:Image ;
@@ -473,7 +462,7 @@ m:Poster
     dafm:eaGuid "{207F98E0-93DC-4bd9-AD96-F2BA05059AA1}" .
 
 m:PosterPrimary
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "PosterPrimary" ;
     rdfs:subClassOf m:Poster ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:PosterPrimary_hasMovie ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Movie ] ;
@@ -494,7 +483,7 @@ m:PosterPrimary
     dafm:eaGuid "{A2E3260C-6172-4f33-8B9B-B4F913A13F18}" .
 
 m:PosterSecondary
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "PosterSecondary" ;
     rdfs:subClassOf m:Poster ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:PosterSecondary_GraphicalRepresentedBy ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Movie ] ;
@@ -515,7 +504,7 @@ m:PosterSecondary
     dafm:eaGuid "{43924E79-115D-49f7-AF22-8706B931B5BE}" .
 
 m:InsertNewMovieRequest
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "InsertNewMovieRequest" ;
     dafi:containedInPackage m:package_insertANewMovie ;
     dafi:sourceElementType "Class" ;
@@ -534,7 +523,7 @@ m:InsertNewMovieRequest
     dafm:eaGuid "{A46012E8-84A6-4546-AF5E-D52E05F2E7C7}" .
 
 m:InsertNewMovieResponse
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "InsertNewMovieResponse" ;
     dafi:containedInPackage m:package_insertANewMovie ;
     dafi:sourceElementType "Class" ;
@@ -553,7 +542,7 @@ m:InsertNewMovieResponse
     dafm:eaGuid "{81B631EB-EBE6-439d-8D38-1404D2C39262}" .
 
 m:insertANewMovieWithAPIRequest
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "insertANewMovieWithAPIRequest" ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:insertANewMovieWithAPIRequest_hasActor ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Actor ],
         [ a owl:Restriction ; owl:onProperty m:insertANewMovieWithAPIRequest_hasDirector ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Director ],
@@ -575,7 +564,7 @@ m:insertANewMovieWithAPIRequest
     dafm:eaGuid "{CA5C5F06-C03B-40dd-A45B-569ED54BD595}" .
 
 m:insertANewMovieWithAPIResponse
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "insertANewMovieWithAPIResponse" ;
     dafi:containedInPackage m:package_insertANewMovieWithAPI ;
     dafi:sourceElementType "Class" ;
@@ -594,7 +583,7 @@ m:insertANewMovieWithAPIResponse
     dafm:eaGuid "{292AA6EF-44D8-4f7a-9DD8-1C7C05470CD6}" .
 
 m:Film
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Film" ;
     rdfs:comment "this class represent a different definition of the movie concept coming from a different domain." ;
     rdfs:subClassOf m:identifiedObject ;
@@ -620,7 +609,7 @@ m:Film
     dafm:eaGuid "{C9B1BC34-D41E-49ce-82AD-DD8627261720}" .
 
 m:identifiedObject
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "identifiedObject" ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:identifiedObject_id ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
     dafi:containedInPackage m:package_insertANewMovieWithNoncompilantAPI ;
@@ -640,7 +629,7 @@ m:identifiedObject
     dafm:eaGuid "{620EB999-88FF-4179-9B2E-6FF63FFF989F}" .
 
 m:insertANewMovieWithnoncompilantAPIRequest
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "insertANewMovieWithnoncompilantAPIRequest" ;
     rdfs:comment "this class transport the domain objects coming from a certain external domain." ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:insertANewMovieWithnoncompilantAPIRequest_hasFilm ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Film ],
@@ -662,7 +651,7 @@ m:insertANewMovieWithnoncompilantAPIRequest
     dafm:eaGuid "{6F1E3BF1-2761-4027-B41D-4A33A0154846}" .
 
 m:insertANewMovieWithnoncompilantAPIResponse
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "insertANewMovieWithnoncompilantAPIResponse" ;
     dafi:containedInPackage m:package_insertANewMovieWithNoncompilantAPI ;
     dafi:sourceElementType "Class" ;
@@ -681,7 +670,7 @@ m:insertANewMovieWithnoncompilantAPIResponse
     dafm:eaGuid "{8FD207AB-905B-477a-9AE3-14613B8329A2}" .
 
 m:Protagonist
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Protagonist" ;
     rdfs:comment "This is the object that main actor in a film" ;
     rdfs:subClassOf m:identifiedObject ;
@@ -703,7 +692,7 @@ m:Protagonist
     dafm:eaGuid "{4978B26E-5647-461e-A5D7-8B187F476DA6}" .
 
 m:Request
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Request" ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Request_hasFilm ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Film ] ;
     dafi:containedInPackage m:package_insertANewMovieWithNoncompilantAPI2 ;
@@ -723,7 +712,7 @@ m:Request
     dafm:eaGuid "{7617493D-042B-42f0-900F-77FD91D7F8A8}" .
 
 m:Adodbseq
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Adodbseq" ;
     dafi:containedInPackage m:package_wcmf ;
     dafi:sourceElementType "Class" ;
@@ -742,7 +731,7 @@ m:Adodbseq
     dafm:eaGuid "{B85FB879-696E-484d-B34D-532D5D9DFC50}" .
 
 m:Locktable
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Locktable" ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Locktable_objectid ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ; owl:onProperty m:Locktable_sessionid ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
@@ -765,7 +754,7 @@ m:Locktable
     dafm:eaGuid "{E0CE7FCF-062B-4eb2-A1FE-2698AE3E0BE1}" .
 
 m:NMUserRole
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "NMUserRole" ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:NMUserRole_hasUserRDB ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:UserRDB ],
         [ a owl:Restriction ; owl:onProperty m:NMUserRole_hasRoleRDB ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:RoleRDB ] ;
@@ -780,7 +769,7 @@ m:NMUserRole
     dafm:eaGuid "{8E8D7D97-F03C-4f1c-ABF4-118356597D74}" .
 
 m:RoleRDB
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "RoleRDB" ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:RoleRDB_name ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
     dafi:containedInPackage m:package_wcmf ;
@@ -801,7 +790,7 @@ m:RoleRDB
     dafm:eaGuid "{89650FB2-4C41-43cd-AF70-3A2F1D864627}" .
 
 m:Translation
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "Translation" ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Translation_attribute ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ; owl:onProperty m:Translation_language ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
@@ -824,7 +813,7 @@ m:Translation
     dafm:eaGuid "{56A022BF-0024-4553-B2BF-1A3FBB184D0A}" .
 
 m:UserRDB
-    a owl:Class, daf:dNode ;
+    a owl:Class, daf:dModelClass ;
     rdfs:label "UserRDB" ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:UserRDB_config ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ; owl:onProperty m:UserRDB_firstname ; owl:cardinality "1"^^xsd:nonNegativeInteger ],

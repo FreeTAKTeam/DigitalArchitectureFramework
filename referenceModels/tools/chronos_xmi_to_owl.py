@@ -4,7 +4,7 @@ Usage:
     python chronos_xmi_to_owl.py <model.xmi.xml> <out.ttl> --name <slug> --title <title>
 
 Mapping (Chronos profile -> DAF 7.0):
-    ChiNode            -> owl:Class typed daf:dNode (punning); ChiManyToMany classes are ChiNodes too
+    ChiNode            -> owl:Class typed daf:dModelClass (punning); ChiManyToMany classes are ChiNodes too
     ChiValue           -> owl:DatatypeProperty typed daf:dValue
     ChiValueRef        -> owl:DatatypeProperty typed daf:dValueRef
     ChiAssociation     -> owl:ObjectProperty per navigable end (owl:inverseOf when bi-directional)
@@ -188,7 +188,7 @@ def convert(path, slug, title):
     ns = f"https://freetakteam.github.io/DAF/referenceModels/{slug}#"
     onto_iri = f"https://freetakteam.github.io/DAF/referenceModels/{slug}"
     w = Writer()
-    stats = {"dNode": 0, "dValue": 0, "dValueRef": 0, "objectProperties": 0, "subClassOf": 0, "packages": 0}
+    stats = {"dModelClass": 0, "dValue": 0, "dValueRef": 0, "objectProperties": 0, "subClassOf": 0, "packages": 0}
     warnings = []
 
     prefixes = [
@@ -227,7 +227,7 @@ def convert(path, slug, title):
         ("dcterms:title", lit(title)),
         ("dcterms:description", lit(
             "Domain ontology converted from a Chronos UML model (Enterprise Architect XMI 2.1). "
-            "Chronos ChiNode classes are DAF dNode; ChiValue and ChiValueRef attributes are DAF dValue and dValueRef.")),
+            "Chronos ChiNode classes are DAF dModelClass; ChiValue and ChiValueRef attributes are DAF dValue and dValueRef.")),
         ("dcterms:source", lit(path.replace("\\", "/").split("/")[-1])),
         ("dcterms:created", lit(datetime.datetime.now().replace(microsecond=0).isoformat()) + "^^xsd:dateTime"),
         ("dafi:dafVersion", lit(DAF_VERSION)),
@@ -237,18 +237,7 @@ def convert(path, slug, title):
     ])
 
     # ---- vocabulary declarations ---------------------------------------------
-    w.raw("""# ---------------------------------------------------------------------
-# dNode: Chronos node type. It comes from the DAF profile (profile/DAFProfile31.xml)
-# and is not yet part of the generated DAF 7.0 semantic model, so it is declared here.
-# ---------------------------------------------------------------------
-daf:dNode
-    a owl:Class ;
-    rdfs:label "Node" ;
-    skos:notation "dNode" ;
-    rdfs:comment "A Node type used in Chronos. Nodes and Values define the application data model." ;
-    rdfs:subClassOf daf:DAFBase, uml:Class .
-
-dafi:Package a owl:Class ; rdfs:label "Model package" .""")
+    w.raw('dafi:Package a owl:Class ; rdfs:label "Model package" .')
 
     annotation_props = ["dafi:rootPackage", "dafi:parentPackage", "dafi:containedInPackage", "dafi:dafVersion",
                         "dafi:exporterVersion", "dafi:sourceProfile", "dafi:sourceElementType", "dafi:sourceFQStereotype",
@@ -445,16 +434,16 @@ dafi:Package a owl:Class ; rdfs:label "Model package" .""")
     pkg_blocks = [b for b in w.blocks if b.startswith("m:package_")]
     w.blocks = [b for b in w.blocks if not b.startswith("m:package_")] + pkg_blocks
 
-    w.raw("# ---------------------------------------------------------------------\n# Nodes (Chronos ChiNode -> DAF dNode)\n# ---------------------------------------------------------------------")
+    w.raw("# ---------------------------------------------------------------------\n# Model classes (Chronos ChiNode -> DAF dModelClass)\n# ---------------------------------------------------------------------")
     for cid, cname, pkg, el in m.classes:
         ext = m.ext_elements.get(cid)
         props = ext.find("properties") if ext is not None else None
         project = ext.find("project") if ext is not None else None
         stereos = m.chronos_names(cid)
         if "ChiNode" not in stereos:
-            warnings.append(f"{cname}: no ChiNode stereotype (has {stereos}); still mapped to dNode")
-        types = "owl:Class, daf:dNode"
-        stats["dNode"] += 1
+            warnings.append(f"{cname}: no ChiNode stereotype (has {stereos}); still mapped to dModelClass")
+        types = "owl:Class, daf:dModelClass"
+        stats["dModelClass"] += 1
         pairs = [("a", types), ("rdfs:label", lit(cname.strip()))]
         doc = clean_doc(props.get("documentation")) if props is not None else None
         pairs.append(("rdfs:comment", lit(doc) if doc else None))
