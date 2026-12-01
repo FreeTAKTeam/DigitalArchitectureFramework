@@ -1,0 +1,1940 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix daf:      <https://freetakteam.github.io/DAF/model#> .
+@prefix dafm:     <https://freetakteam.github.io/DAF/metamodel#> .
+@prefix dafi:     <https://freetakteam.github.io/DAF/instance#> .
+@prefix uml:      <https://freetakteam.github.io/DAF/uml#> .
+@prefix chi:      <https://freetakteam.github.io/DAF/referenceModels/chronos#> .
+@prefix m:        <https://freetakteam.github.io/DAF/referenceModels/filmology#> .
+@prefix mshape:   <https://freetakteam.github.io/DAF/referenceModels/filmology/shape#> .
+
+<https://freetakteam.github.io/DAF/referenceModels/filmology>
+    a owl:Ontology ;
+    owl:imports <https://freetakteam.github.io/DAF/ontology> ;
+    owl:versionInfo "7.0.0 Beta 7" ;
+    dcterms:title "Filmology reference model 2026" ;
+    dcterms:description "Domain ontology converted from a Chronos UML model (Enterprise Architect XMI 2.1). Chronos ChiNode classes are DAF dNode; ChiValue and ChiValueRef attributes are DAF dValue and dValueRef." ;
+    dcterms:source "Filmology2026.xmi.xml" ;
+    dcterms:created "2026-12-01T12:49:42"^^xsd:dateTime ;
+    dafi:dafVersion "7.0.0 Beta 7" ;
+    dafi:exporterVersion "1.0.0" ;
+    dafi:sourceProfile "Chronos" ;
+    dafi:rootPackage m:package_model .
+
+# ---------------------------------------------------------------------
+# dNode: Chronos node type. It comes from the DAF profile (profile/DAFProfile31.xml)
+# and is not yet part of the generated DAF 7.0 semantic model, so it is declared here.
+# ---------------------------------------------------------------------
+daf:dNode
+    a owl:Class ;
+    rdfs:label "Node" ;
+    skos:notation "dNode" ;
+    rdfs:comment "A Node type used in Chronos. Nodes and Values define the application data model." ;
+    rdfs:subClassOf daf:DAFBase, uml:Class .
+
+dafi:Package a owl:Class ; rdfs:label "Model package" .
+
+dafi:rootPackage a owl:AnnotationProperty .
+dafi:parentPackage a owl:AnnotationProperty .
+dafi:containedInPackage a owl:AnnotationProperty .
+dafi:dafVersion a owl:AnnotationProperty .
+dafi:exporterVersion a owl:AnnotationProperty .
+dafi:sourceProfile a owl:AnnotationProperty .
+dafi:sourceElementType a owl:AnnotationProperty .
+dafi:sourceFQStereotype a owl:AnnotationProperty .
+dafi:sourceConnectorType a owl:AnnotationProperty .
+dafi:sourceConnectorName a owl:AnnotationProperty .
+dafi:sourceDirection a owl:AnnotationProperty .
+dafi:sourceAlias a owl:AnnotationProperty .
+dafi:sourceAuthor a owl:AnnotationProperty .
+dafi:sourceStatus a owl:AnnotationProperty .
+dafi:sourceVersion a owl:AnnotationProperty .
+dafm:eaGuid a owl:AnnotationProperty .
+chi:aggregation a owl:AnnotationProperty .
+chi:appDataType a owl:AnnotationProperty .
+chi:dbDataType a owl:AnnotationProperty .
+chi:defaultValue a owl:AnnotationProperty .
+chi:displayType a owl:AnnotationProperty .
+chi:displayValue a owl:AnnotationProperty .
+chi:initparams a owl:AnnotationProperty .
+chi:inputType a owl:AnnotationProperty .
+chi:isAbstract a owl:AnnotationProperty .
+chi:isEditable a owl:AnnotationProperty .
+chi:isSearchable a owl:AnnotationProperty .
+chi:orderby a owl:AnnotationProperty .
+chi:pkName a owl:AnnotationProperty .
+chi:restrictionsDescription a owl:AnnotationProperty .
+chi:restrictionsMatch a owl:AnnotationProperty .
+chi:sourceType a owl:AnnotationProperty .
+chi:tableName a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------
+# Packages
+# ---------------------------------------------------------------------
+
+m:package_model
+    a dafi:Package ;
+    rdfs:label "model" ;
+    dafm:eaGuid "{06CE06A1-6214-46d6-86E6-F276E14A2F86}" .
+
+m:package_filmologyModelDiagram
+    a dafi:Package ;
+    rdfs:label "filmology model diagram" ;
+    dafi:parentPackage m:package_model ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{4C101E17-8BE5-4d85-97DC-B30BDB2F3C78}" .
+
+m:package_insertANewMovie
+    a dafi:Package ;
+    rdfs:label "insertANewMovie" ;
+    dafi:parentPackage m:package_model ;
+    dafm:eaGuid "{204EC0F5-A080-4d21-96C1-7C2D8A845FB0}" .
+
+m:package_insertANewMovieRelevantObjects
+    a dafi:Package ;
+    rdfs:label "insertANewMovie   relevant objects" ;
+    dafi:parentPackage m:package_insertANewMovie ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{09CEFCA5-4A2B-4798-A964-28EA48CF0B7D}" .
+
+m:package_Mapping
+    a dafi:Package ;
+    rdfs:label "Mapping" ;
+    dafi:parentPackage m:package_insertANewMovie ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{01809AA7-8A1D-4db8-8753-68E1FA10FBCC}" .
+
+m:package_insertANewMovieWithAPI
+    a dafi:Package ;
+    rdfs:label "insertANewMovieWithAPI" ;
+    dafi:parentPackage m:package_model ;
+    dafm:eaGuid "{F023A4DE-95DE-46e1-8031-341E209C44E2}" .
+
+m:package_insertANewMovieWithAPI_877E67CF099F
+    a dafi:Package ;
+    rdfs:label "insertANewMovieWithAPI" ;
+    dafi:parentPackage m:package_insertANewMovieWithAPI ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{E7F3A831-68AB-44a5-9A74-877E67CF099F}" .
+
+m:package_insertANewMovieWithAPI_8B32BE02D6C3
+    a dafi:Package ;
+    rdfs:label "insertANewMovieWithAPI" ;
+    dafi:parentPackage m:package_insertANewMovieWithAPI ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{A4C0645B-5129-4a53-8443-8B32BE02D6C3}" .
+
+m:package_insertANewMovieWithAPIUCRelevantObjects
+    a dafi:Package ;
+    rdfs:label "insertANewMovieWithAPI UC relevant objects" ;
+    dafi:parentPackage m:package_insertANewMovieWithAPI ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{99DD1E50-85A3-46b8-BB87-14242C7307D4}" .
+
+m:package_insertANewMovieWithNoncompilantAPI
+    a dafi:Package ;
+    rdfs:label "insertANewMovieWithNoncompilantAPI" ;
+    rdfs:comment "this diagram describes how the external class film has to be mapped on the internal domain.left tjhe source, right the destination:\n\nFilm.titel::movie.name\nthe target property is coming from the superclass EntityBaseExtended\nFilm.director:Director.surname\nFilm.lenght:: Movie.runtime\nthe source is expressed as Time\nFilm.nation:: Movie.country\nthis is a special case where the source Film.nation is a full string (e.g. \"Germany\") while the target is a 2 letter code (e.g. \"DE\").\nFilm.filmType:: Movie.genre\nthe target is saved in an enumeration so following logic is necessary: if the source filmType exists alrtedy in the enumeration siimply reuse it. In case is not existing" ;
+    dafi:parentPackage m:package_model ;
+    dafm:eaGuid "{7153330F-C0C4-4b26-9484-0B50433DCB2A}" .
+
+m:package_externalRequestRelevantObjects
+    a dafi:Package ;
+    rdfs:label "external Request relevant objects" ;
+    dafi:parentPackage m:package_insertANewMovieWithNoncompilantAPI ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{7C30A619-C15B-4310-B459-516783A9499D}" .
+
+m:package_insertANewMovieWithNoncompilantAPIMapping
+    a dafi:Package ;
+    rdfs:label "insertANewMovieWithNoncompilantAPI Mapping" ;
+    dafi:parentPackage m:package_insertANewMovieWithNoncompilantAPI ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{3EA09062-5BC6-419b-99EA-24C42BFC16D3}" .
+
+m:package_insertANewMovieWithNoncompilantAPIMappingDiagram
+    a dafi:Package ;
+    rdfs:label "insertANewMovieWithNoncompilantAPI Mapping Diagram" ;
+    rdfs:comment "this diagram describes how the external class film has to be mapped on the internal domain.left tjhe source, right the destination:\n\nFilm.titel::movie.name\nthe target property is coming from the superclass EntityBaseExtended\nFilm.director:Director.surname\nFilm.lenght:: Movie.runtime\nthe source is expressed as Time\nFilm.nation:: Movie.country\nthis is a special case where the source Film.nation is a full string (e.g. \"Germany\") while the target is a 2 letter code (e.g. \"DE\").\nFilm.filmType:: Movie.genre\nthe target is saved in an enumeration so following logic is necessary: if the source filmType exists alrtedy in the enumeration siimply reuse it. In case is not existing" ;
+    dafi:parentPackage m:package_insertANewMovieWithNoncompilantAPI ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{B71BD492-6A31-46f9-819C-1716E88B8772}" .
+
+m:package_NewDiagram
+    a dafi:Package ;
+    rdfs:label "New Diagram" ;
+    dafi:parentPackage m:package_insertANewMovieWithNoncompilantAPI ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{3783A68F-2DF7-43dc-8E19-9CE6438F518D}" .
+
+m:package_insertANewMovieWithNoncompilantAPI2
+    a dafi:Package ;
+    rdfs:label "insertANewMovieWithNoncompilantAPI2" ;
+    dafi:parentPackage m:package_model ;
+    dafm:eaGuid "{D5D50B98-3997-4847-81E8-7FBDFB2EBA32}" .
+
+m:package_insertANewMovieWithNoncompilantAPI2_BD93DCAD8991
+    a dafi:Package ;
+    rdfs:label "insertANewMovieWithNoncompilantAPI2" ;
+    dafi:parentPackage m:package_insertANewMovieWithNoncompilantAPI2 ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{842699CF-16BE-4cf7-A721-BD93DCAD8991}" .
+
+m:package_wcmf
+    a dafi:Package ;
+    rdfs:label "wcmf" ;
+    dafi:parentPackage m:package_model ;
+    dafm:eaGuid "{35A7E796-E2CE-4399-AB65-7A73339B6E1F}" .
+
+m:package_wcmf_CA68B6AB3B74
+    a dafi:Package ;
+    rdfs:label "wcmf" ;
+    dafi:parentPackage m:package_wcmf ;
+    dafi:sourceFQStereotype "Chronos::ChiDiagram" ;
+    dafm:eaGuid "{2C186710-4495-4835-9B14-CA68B6AB3B74}" .
+
+# ---------------------------------------------------------------------
+# Nodes (Chronos ChiNode -> DAF dNode)
+# ---------------------------------------------------------------------
+
+m:Actor
+    a owl:Class, daf:dNode ;
+    rdfs:label "Actor" ;
+    rdfs:subClassOf m:Person ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1845Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{871EEEEC-08BA-4c0b-B402-C23E06032D8E}" .
+
+m:Date
+    a owl:Class, daf:dNode ;
+    rdfs:label "Date" ;
+    rdfs:comment "this Class represents the Date where the movie was released." ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Date_year ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1846Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "year" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{15DBC363-EAE2-482e-A41D-54E8ADCC38D9}" .
+
+m:Director
+    a owl:Class, daf:dNode ;
+    rdfs:label "Director" ;
+    rdfs:comment "A director is the person that cohordinates the Movie." ;
+    rdfs:subClassOf m:Person ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1847Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{3CAB5D6C-A926-46e4-A4B8-79C439FC6D2F}" .
+
+m:EntityBase
+    a owl:Class, daf:dNode ;
+    rdfs:label "EntityBase" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:EntityBase_created ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:EntityBase_Mario ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:EntityBase_Pippo ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:EntityBase_creator ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:EntityBase_lastEditor ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:EntityBase_modified ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    chi:isAbstract true ;
+    dafi:sourceAlias "Chi1848Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{A0904FEE-8921-4bda-9E1B-E2BB743ACF90}" .
+
+m:EntityBaseExtended
+    a owl:Class, daf:dNode ;
+    rdfs:label "EntityBaseExtended" ;
+    rdfs:comment "this is an abstract class with the fields name and description." ;
+    rdfs:subClassOf m:EntityBase ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:EntityBaseExtended_name ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:EntityBaseExtended_description ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    chi:isAbstract true ;
+    dafi:sourceAlias "Chi1849Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{E24C2E89-5385-4e39-AF91-25BE8340A38B}" .
+
+m:Genre
+    a owl:Class, daf:dNode ;
+    rdfs:label "Genre" ;
+    rdfs:comment "the genre of the Movie (e.g. \"Fantasy\" of \"Action\")" ;
+    rdfs:subClassOf m:EntityBaseExtended ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1850Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Validated" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{77C920B6-F797-449d-A383-194A005DC89F}" .
+
+m:Image
+    a owl:Class, daf:dNode ;
+    rdfs:label "Image" ;
+    rdfs:comment "this Class represents the abstract idea of an image." ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Image_fileName ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    chi:isAbstract true ;
+    dafi:sourceAlias "Chi1851Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{CAF57ED9-FBB1-4a45-9139-CC1505B70E3F}" .
+
+m:Language
+    a owl:Class, daf:dNode ;
+    rdfs:label "Language" ;
+    rdfs:comment "this Class represents the original language of the movie." ;
+    rdfs:subClassOf m:EntityBaseExtended ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Language_shortForm ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1852Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "shortForm" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{B17DE119-EBB2-4ff0-BAB0-E21092A70A1F}" .
+
+m:Movie
+    a owl:Class, daf:dNode ;
+    rdfs:label "Movie" ;
+    rdfs:comment "A movie is a visual reppresentation made in a special date where actors play." ;
+    rdfs:subClassOf m:EntityBaseExtended ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Movie_alias ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Movie_color ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Movie_country ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Movie_genre ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Movie_URL ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Movie_language ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Movie_plot ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Movie_runtime ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Movie_date ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Movie_hasDate ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Date ],
+        [ a owl:Restriction ; owl:onProperty m:Movie_a ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Director ] ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1853Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "title|year" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{28598EFB-B194-4402-B49A-B1996B49DD6E}" .
+
+m:NMActorMovie
+    a owl:Class, daf:dNode ;
+    rdfs:label "NMActorMovie" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:NMActorMovie_hasActor ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Actor ] ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiManyToMany", "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi001" ;
+    chi:displayValue "name" ;
+    dafi:sourceStatus "Proposed" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{E0FE4EAC-85F6-4711-AFD0-DE72DD9B93D0}" .
+
+m:Person
+    a owl:Class, daf:dNode ;
+    rdfs:label "Person" ;
+    rdfs:comment "this abstract Classrepresents any Human being present in this domain." ;
+    rdfs:subClassOf m:EntityBaseExtended ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Person_surname ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Person_birth ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Person_nationality ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Person_SIN ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    chi:isAbstract true ;
+    dafi:sourceAlias "Chi1854Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{27F47B6A-39A1-4b10-B0C8-789D05282A42}" .
+
+m:Poster
+    a owl:Class, daf:dNode ;
+    rdfs:label "Poster" ;
+    rdfs:comment "this Classrepresentstheabstract idea of a poster, an imagerepresentinga movie" ;
+    rdfs:subClassOf m:Image ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1855Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{207F98E0-93DC-4bd9-AD96-F2BA05059AA1}" .
+
+m:PosterPrimary
+    a owl:Class, daf:dNode ;
+    rdfs:label "PosterPrimary" ;
+    rdfs:subClassOf m:Poster ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:PosterPrimary_hasMovie ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Movie ] ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1856Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{A2E3260C-6172-4f33-8B9B-B4F913A13F18}" .
+
+m:PosterSecondary
+    a owl:Class, daf:dNode ;
+    rdfs:label "PosterSecondary" ;
+    rdfs:subClassOf m:Poster ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:PosterSecondary_GraphicalRepresentedBy ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Movie ] ;
+    dafi:containedInPackage m:package_model ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1857Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{43924E79-115D-49f7-AF22-8706B931B5BE}" .
+
+m:InsertNewMovieRequest
+    a owl:Class, daf:dNode ;
+    rdfs:label "InsertNewMovieRequest" ;
+    dafi:containedInPackage m:package_insertANewMovie ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi3939Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{A46012E8-84A6-4546-AF5E-D52E05F2E7C7}" .
+
+m:InsertNewMovieResponse
+    a owl:Class, daf:dNode ;
+    rdfs:label "InsertNewMovieResponse" ;
+    dafi:containedInPackage m:package_insertANewMovie ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi3938Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{81B631EB-EBE6-439d-8D38-1404D2C39262}" .
+
+m:insertANewMovieWithAPIRequest
+    a owl:Class, daf:dNode ;
+    rdfs:label "insertANewMovieWithAPIRequest" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:insertANewMovieWithAPIRequest_hasActor ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Actor ],
+        [ a owl:Restriction ; owl:onProperty m:insertANewMovieWithAPIRequest_hasDirector ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Director ],
+        [ a owl:Restriction ; owl:onProperty m:insertANewMovieWithAPIRequest_hasMovie ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Movie ] ;
+    dafi:containedInPackage m:package_insertANewMovieWithAPI ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1864Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{CA5C5F06-C03B-40dd-A45B-569ED54BD595}" .
+
+m:insertANewMovieWithAPIResponse
+    a owl:Class, daf:dNode ;
+    rdfs:label "insertANewMovieWithAPIResponse" ;
+    dafi:containedInPackage m:package_insertANewMovieWithAPI ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi2726Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{292AA6EF-44D8-4f7a-9DD8-1C7C05470CD6}" .
+
+m:Film
+    a owl:Class, daf:dNode ;
+    rdfs:label "Film" ;
+    rdfs:comment "this class represent a different definition of the movie concept coming from a different domain." ;
+    rdfs:subClassOf m:identifiedObject ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Film_Titel ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Film_lenght ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Film_Director ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Film_Nation ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Film_FilmType ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_insertANewMovieWithNoncompilantAPI ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi2898Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{C9B1BC34-D41E-49ce-82AD-DD8627261720}" .
+
+m:identifiedObject
+    a owl:Class, daf:dNode ;
+    rdfs:label "identifiedObject" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:identifiedObject_id ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_insertANewMovieWithNoncompilantAPI ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi3945Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{620EB999-88FF-4179-9B2E-6FF63FFF989F}" .
+
+m:insertANewMovieWithnoncompilantAPIRequest
+    a owl:Class, daf:dNode ;
+    rdfs:label "insertANewMovieWithnoncompilantAPIRequest" ;
+    rdfs:comment "this class transport the domain objects coming from a certain external domain." ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:insertANewMovieWithnoncompilantAPIRequest_hasFilm ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Film ],
+        [ a owl:Restriction ; owl:onProperty m:insertANewMovieWithnoncompilantAPIRequest_hasFilm_2 ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Film ] ;
+    dafi:containedInPackage m:package_insertANewMovieWithNoncompilantAPI ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi3942Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{6F1E3BF1-2761-4027-B41D-4A33A0154846}" .
+
+m:insertANewMovieWithnoncompilantAPIResponse
+    a owl:Class, daf:dNode ;
+    rdfs:label "insertANewMovieWithnoncompilantAPIResponse" ;
+    dafi:containedInPackage m:package_insertANewMovieWithNoncompilantAPI ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi3941Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{8FD207AB-905B-477a-9AE3-14613B8329A2}" .
+
+m:Protagonist
+    a owl:Class, daf:dNode ;
+    rdfs:label "Protagonist" ;
+    rdfs:comment "This is the object that main actor in a film" ;
+    rdfs:subClassOf m:identifiedObject ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Protagonist_fullName ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_insertANewMovieWithNoncompilantAPI ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi3946Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "fullName" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{4978B26E-5647-461e-A5D7-8B187F476DA6}" .
+
+m:Request
+    a owl:Class, daf:dNode ;
+    rdfs:label "Request" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Request_hasFilm ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Film ] ;
+    dafi:containedInPackage m:package_insertANewMovieWithNoncompilantAPI2 ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi3943Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{7617493D-042B-42f0-900F-77FD91D7F8A8}" .
+
+m:Adodbseq
+    a owl:Class, daf:dNode ;
+    rdfs:label "Adodbseq" ;
+    dafi:containedInPackage m:package_wcmf ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1858Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{B85FB879-696E-484d-B34D-532D5D9DFC50}" .
+
+m:Locktable
+    a owl:Class, daf:dNode ;
+    rdfs:label "Locktable" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Locktable_objectid ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Locktable_sessionid ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Locktable_since ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_wcmf ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1859Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    chi:tableName "locktable" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{E0CE7FCF-062B-4eb2-A1FE-2698AE3E0BE1}" .
+
+m:NMUserRole
+    a owl:Class, daf:dNode ;
+    rdfs:label "NMUserRole" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:NMUserRole_hasUserRDB ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:UserRDB ],
+        [ a owl:Restriction ; owl:onProperty m:NMUserRole_hasRoleRDB ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:RoleRDB ] ;
+    dafi:containedInPackage m:package_wcmf ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiManyToMany", "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi001" ;
+    chi:displayValue "name" ;
+    dafi:sourceStatus "Proposed" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{8E8D7D97-F03C-4f1c-ABF4-118356597D74}" .
+
+m:RoleRDB
+    a owl:Class, daf:dNode ;
+    rdfs:label "RoleRDB" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:RoleRDB_name ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_wcmf ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1860Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "name" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    chi:tableName "role" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{89650FB2-4C41-43cd-AF70-3A2F1D864627}" .
+
+m:Translation
+    a owl:Class, daf:dNode ;
+    rdfs:label "Translation" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:Translation_attribute ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Translation_language ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Translation_objectid ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:Translation_translation ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    dafi:containedInPackage m:package_wcmf ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1861Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "oid|attribute|language" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{56A022BF-0024-4553-B2BF-1A3FBB184D0A}" .
+
+m:UserRDB
+    a owl:Class, daf:dNode ;
+    rdfs:label "UserRDB" ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty m:UserRDB_config ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:UserRDB_firstname ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:UserRDB_login ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:UserRDB_name ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:UserRDB_password ; owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ; owl:onProperty m:UserRDB_hasLocktable ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass m:Locktable ] ;
+    dafi:containedInPackage m:package_wcmf ;
+    dafi:sourceElementType "Class" ;
+    dafi:sourceFQStereotype "Chronos::ChiNode" ;
+    dafi:sourceAlias "Chi1862Nod" ;
+    dafi:sourceAuthor "aName, aRole" ;
+    chi:displayValue "login" ;
+    chi:initparams "database" ;
+    chi:isSearchable "true" ;
+    chi:orderby "none" ;
+    chi:pkName "id" ;
+    dafi:sourceStatus "Proposed" ;
+    chi:tableName "user" ;
+    dafi:sourceVersion "1.0" ;
+    dcterms:created "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dcterms:modified "2022-02-10T14:43:05"^^xsd:dateTime ;
+    dafm:eaGuid "{4BA2E950-927B-41a2-9860-116B2A199966}" .
+
+# ---------------------------------------------------------------------
+# Values (Chronos ChiValue / ChiValueRef -> DAF dValue / dValueRef)
+# ---------------------------------------------------------------------
+
+m:Date_year
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "year" ;
+    rdfs:domain m:Date ;
+    rdfs:range xsd:string ;
+    rdfs:comment "#NOTES#Default: 1.0\nDescription: the model version of this object" ;
+    chi:defaultValue "1970" ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    chi:restrictionsDescription "Year: YYYY" ;
+    chi:restrictionsMatch "[1-2][0-9][0-9][0-9]" ;
+    dafm:eaGuid "{80759E84-4376-4073-BB05-840BBCE211A9}" .
+
+m:EntityBase_created
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "created" ;
+    rdfs:domain m:EntityBase ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "date" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{1C1A46C6-3B8A-4776-A577-19E0A9A650DA}" .
+
+m:EntityBase_Mario
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "Mario" ;
+    rdfs:domain m:EntityBase ;
+    rdfs:range xsd:integer ;
+    chi:sourceType "int" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{4D7D4736-78D8-4483-BEAB-156A890D04FA}" .
+
+m:EntityBase_Pippo
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "Pippo" ;
+    rdfs:domain m:EntityBase ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{4CA0BC37-C89C-4107-B6D0-3840C213AFD9}" .
+
+m:EntityBase_creator
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "creator" ;
+    rdfs:domain m:EntityBase ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{2E7DBDDD-5EBE-44b4-A5D0-0D1D95C883CC}" .
+
+m:EntityBase_lastEditor
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "last_editor" ;
+    rdfs:domain m:EntityBase ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{BD22DA0E-026D-440d-A536-FDE06163D135}" .
+
+m:EntityBase_modified
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "modified" ;
+    rdfs:domain m:EntityBase ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "date" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{ED606512-42F0-4f2d-8942-649248471968}" .
+
+m:EntityBaseExtended_name
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "name" ;
+    rdfs:domain m:EntityBaseExtended ;
+    rdfs:range xsd:string ;
+    rdfs:comment "THe name of this entity" ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{2D0527DC-F542-47c7-B583-FFE0B408C7CD}" .
+
+m:EntityBaseExtended_description
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "description" ;
+    rdfs:domain m:EntityBaseExtended ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Description of this object" ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "fckeditor" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{B3E764BB-2577-4d0f-8EA7-2E4E759B2D40}" .
+
+m:Image_fileName
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "fileName" ;
+    rdfs:domain m:Image ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "filebrowser" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{A8787E7C-012F-492b-AC72-9EDE88454DF7}" .
+
+m:Language_shortForm
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "shortForm" ;
+    rdfs:domain m:Language ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{63A499FE-F8A5-43eb-9ECF-581E83C7A022}" .
+
+m:Movie_alias
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "alias" ;
+    rdfs:domain m:Movie ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{D1566958-000E-4e2d-8D87-147AB53C34AC}" .
+
+m:Movie_color
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "color" ;
+    rdfs:domain m:Movie ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "radio#fix:Color|BW" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{C2C7F304-7992-4dd7-A361-334696C41902}" .
+
+m:Movie_country
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "country" ;
+    rdfs:domain m:Movie ;
+    rdfs:range xsd:string ;
+    chi:defaultValue "US" ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    chi:restrictionsDescription "2 letter country code (eg US)." ;
+    chi:restrictionsMatch "[A-Z][A-Z]" ;
+    dafm:eaGuid "{FA6662C6-DE85-43d7-9107-18AF095D2391}" .
+
+m:Movie_genre
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "genre" ;
+    rdfs:domain m:Movie ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "select#fkt:g_getOIDs|Genre" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{C8AAD500-B5AC-4ec3-A57D-ED56C650C500}" .
+
+m:Movie_URL
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "URL" ;
+    rdfs:domain m:Movie ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "link" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{B7EDDC7E-21BC-4b46-824D-BD4EF91019FF}" .
+
+m:Movie_language
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "language" ;
+    rdfs:domain m:Movie ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "select#async:Language" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{F1182CE8-8684-467b-A81B-4123057C94DA}" .
+
+m:Movie_plot
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "plot" ;
+    rdfs:domain m:Movie ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "fckeditor" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{8CD70645-CB10-42af-B880-ACE02AB4E6D6}" .
+
+m:Movie_runtime
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "runtime" ;
+    rdfs:domain m:Movie ;
+    rdfs:range xsd:string ;
+    rdfs:comment "this is the runtime in minutes(e.g. 144are 2 hours and 24 minutes)" ;
+    chi:defaultValue "120" ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    chi:restrictionsDescription "time in minutes (eg 090)" ;
+    chi:restrictionsMatch "[0-9][0-9][0-9]" ;
+    dafm:eaGuid "{A8BDB9E4-924D-42c0-B520-C9AA9BACB3CD}" .
+
+m:Movie_date
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "date" ;
+    rdfs:domain m:Movie ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "linkbrowser" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{3990B39A-D0CF-4c8f-B578-589628AE0805}" .
+
+m:Person_surname
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "surname" ;
+    rdfs:domain m:Person ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{01275602-027B-4894-BD4C-65EFBD5FF088}" .
+
+m:Person_birth
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "birth" ;
+    rdfs:domain m:Person ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{B7CC0D5B-E395-4253-B1F9-4647F4818C68}" .
+
+m:Person_nationality
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "nationality" ;
+    rdfs:domain m:Person ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{7E39A00A-756B-433b-9FD4-12330FA3AC87}" .
+
+m:Person_SIN
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "SIN" ;
+    rdfs:domain m:Person ;
+    rdfs:range xsd:string ;
+    rdfs:comment "?The Social Insurance Number (SIN) is a nine-digit number that you need to work or to have access to government programs and benefits." ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{EAC66BF3-17B1-4875-8DAD-5706D3D8B60C}" .
+
+m:Film_Titel
+    a owl:DatatypeProperty, daf:dValueRef ;
+    rdfs:label "Titel" ;
+    rdfs:domain m:Film ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValueRef" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{15F33B65-22DD-4c94-9718-79EC04FC2A77}" .
+
+m:Film_lenght
+    a owl:DatatypeProperty, daf:dValueRef ;
+    rdfs:label "lenght" ;
+    rdfs:domain m:Film ;
+    rdfs:range xsd:string ;
+    rdfs:comment "this is thelengthof the movieexpressedas time (hh:mm:ss).e.g. 02:24:12 is 2 hours, 24 minutes and 12 seconds." ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValueRef" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{65DF8E30-AE61-417d-A7B1-4E89A85E3761}" .
+
+m:Film_Director
+    a owl:DatatypeProperty, daf:dValueRef ;
+    rdfs:label "Director" ;
+    rdfs:domain m:Film ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValueRef" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{0AF1C4A8-2453-4a71-8FC5-09C143959F03}" .
+
+m:Film_Nation
+    a owl:DatatypeProperty, daf:dValueRef ;
+    rdfs:label "Nation" ;
+    rdfs:domain m:Film ;
+    rdfs:range xsd:string ;
+    rdfs:comment "the full name of the Country(e.g. \"Germany\")" ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValueRef" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{5670438D-03C0-4171-BDE7-41E8F2219E0F}" .
+
+m:Film_FilmType
+    a owl:DatatypeProperty, daf:dValueRef ;
+    rdfs:label "FilmType" ;
+    rdfs:domain m:Film ;
+    rdfs:range xsd:string ;
+    chi:sourceType "String" ;
+    dafi:sourceFQStereotype "Chronos::ChiValueRef" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{3E19A07D-0040-4a7d-90A5-15A7A60992DD}" .
+
+m:identifiedObject_id
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "id" ;
+    rdfs:domain m:identifiedObject ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{58441B46-A0AD-4893-B9A4-BFD43BBBD3E9}" .
+
+m:Protagonist_fullName
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "fullName" ;
+    rdfs:domain m:Protagonist ;
+    rdfs:range xsd:string ;
+    rdfs:comment "?first name and last name of the protagonist" ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{E35338A5-72B5-421f-881F-37C09D7B21CD}" .
+
+m:Locktable_objectid
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "objectid" ;
+    rdfs:domain m:Locktable ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{72B8D154-CA52-4a9c-AD53-1553E18D565B}" .
+
+m:Locktable_sessionid
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "sessionid" ;
+    rdfs:domain m:Locktable ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{E46C1D7A-6A4D-4003-B1E4-B9CB826A97CF}" .
+
+m:Locktable_since
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "since" ;
+    rdfs:domain m:Locktable ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{94E3661C-B493-4f63-A930-A27E64CE8662}" .
+
+m:RoleRDB_name
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "name" ;
+    rdfs:domain m:RoleRDB ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{2958A747-ECA4-4eb5-AEE4-99E54B8B24F0}" .
+
+m:Translation_attribute
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "attribute" ;
+    rdfs:domain m:Translation ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{EE75CCF0-2E89-4f05-B144-A2873FCC5B57}" .
+
+m:Translation_language
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "language" ;
+    rdfs:domain m:Translation ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "dropdown" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{D021430E-11E3-4b30-A0CF-D844AA66AF6A}" .
+
+m:Translation_objectid
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "objectid" ;
+    rdfs:domain m:Translation ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{64BFFF13-AAD0-4d1c-B199-73995251FA2D}" .
+
+m:Translation_translation
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "translation" ;
+    rdfs:domain m:Translation ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{5919CF39-110A-4b27-A396-57B9719A517D}" .
+
+m:UserRDB_config
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "config" ;
+    rdfs:domain m:UserRDB ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "dropdown" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{18EF6BB3-1ACA-4e5b-AE4B-EB2AB5DAD2AB}" .
+
+m:UserRDB_firstname
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "firstname" ;
+    rdfs:domain m:UserRDB ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{1C812711-622A-49fa-B5E7-5812DDC90F21}" .
+
+m:UserRDB_login
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "login" ;
+    rdfs:domain m:UserRDB ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{27679E8C-1A70-4777-9CBF-C7F5BB84781D}" .
+
+m:UserRDB_name
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "name" ;
+    rdfs:domain m:UserRDB ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "text" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{05396696-92FC-4d54-89A5-4522C2ADAFEF}" .
+
+m:UserRDB_password
+    a owl:DatatypeProperty, daf:dValue ;
+    rdfs:label "password" ;
+    rdfs:domain m:UserRDB ;
+    rdfs:range xsd:string ;
+    dafi:sourceFQStereotype "Chronos::ChiValue" ;
+    chi:appDataType "DATATYPE_ATTRIBUTE" ;
+    chi:dbDataType "VARCHAR(255)" ;
+    chi:displayType "text" ;
+    chi:inputType "password" ;
+    chi:isEditable "true" ;
+    dafm:eaGuid "{E2295444-00D7-4bd5-84B0-7C11F61A1C5E}" .
+
+# ---------------------------------------------------------------------
+# Associations (Chronos ChiAssociation)
+# ---------------------------------------------------------------------
+
+m:Actor_hasNMActorMovie
+    a owl:ObjectProperty ;
+    rdfs:label "has NMActorMovie" ;
+    rdfs:domain m:Actor ;
+    rdfs:range m:NMActorMovie ;
+    chi:aggregation "composite (whole side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Composition" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{6126F6F9-DA6E-4ae7-AB6D-620E5EC31512}" ;
+    owl:inverseOf m:NMActorMovie_hasActor .
+
+m:NMActorMovie_hasActor
+    a owl:ObjectProperty ;
+    rdfs:label "has Actor" ;
+    rdfs:domain m:NMActorMovie ;
+    rdfs:range m:Actor ;
+    chi:aggregation "composite (part side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Composition" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{6126F6F9-DA6E-4ae7-AB6D-620E5EC31512}" .
+
+m:insertANewMovieWithAPIRequest_hasActor
+    a owl:ObjectProperty ;
+    rdfs:label "has Actor" ;
+    rdfs:domain m:insertANewMovieWithAPIRequest ;
+    rdfs:range m:Actor ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Association" ;
+    dafi:sourceDirection "Unspecified" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{E9436004-05EB-427e-A0FC-B4E3EFBEB4A7}" .
+
+m:Date_hasMovie
+    a owl:ObjectProperty ;
+    rdfs:label "has Movie" ;
+    rdfs:domain m:Date ;
+    rdfs:range m:Movie ;
+    chi:aggregation "shared (whole side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Aggregation" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{037B2657-5C12-4ece-AEE5-F3ACDC2611BD}" ;
+    owl:inverseOf m:Movie_hasDate .
+
+m:Movie_hasDate
+    a owl:ObjectProperty ;
+    rdfs:label "has Date" ;
+    rdfs:domain m:Movie ;
+    rdfs:range m:Date ;
+    chi:aggregation "shared (part side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Aggregation" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{037B2657-5C12-4ece-AEE5-F3ACDC2611BD}" .
+
+m:Director_b
+    a owl:ObjectProperty ;
+    rdfs:label "b" ;
+    rdfs:domain m:Director ;
+    rdfs:range m:Movie ;
+    chi:aggregation "shared (whole side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Aggregation" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{AE1CCAD3-4D60-44de-BC99-5CECC975DB90}" ;
+    owl:inverseOf m:Movie_a .
+
+m:Movie_a
+    a owl:ObjectProperty ;
+    rdfs:label "a" ;
+    rdfs:domain m:Movie ;
+    rdfs:range m:Director ;
+    chi:aggregation "shared (part side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Aggregation" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{AE1CCAD3-4D60-44de-BC99-5CECC975DB90}" .
+
+m:insertANewMovieWithAPIRequest_hasDirector
+    a owl:ObjectProperty ;
+    rdfs:label "has Director" ;
+    rdfs:domain m:insertANewMovieWithAPIRequest ;
+    rdfs:range m:Director ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Association" ;
+    dafi:sourceDirection "Unspecified" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{FD1DAEC1-0E2A-40ac-9252-3BD8E4A06DFA}" .
+
+m:Movie_hasGenre
+    a owl:ObjectProperty ;
+    rdfs:label "has Genre" ;
+    rdfs:domain m:Movie ;
+    rdfs:range m:Genre ;
+    chi:aggregation "shared (part side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Aggregation" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{A6B9ABF7-4E07-4c4e-A2E1-720DF33DC983}" ;
+    owl:inverseOf m:Genre_hasMovie .
+
+m:Genre_hasMovie
+    a owl:ObjectProperty ;
+    rdfs:label "has Movie" ;
+    rdfs:domain m:Genre ;
+    rdfs:range m:Movie ;
+    chi:aggregation "shared (whole side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Aggregation" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{A6B9ABF7-4E07-4c4e-A2E1-720DF33DC983}" .
+
+m:Movie_hasLanguage
+    a owl:ObjectProperty ;
+    rdfs:label "has Language" ;
+    rdfs:domain m:Movie ;
+    rdfs:range m:Language ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceDirection "Source -> Destination" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{403A206B-1660-4732-9562-D221FA611963}" .
+
+m:Movie_hasNMActorMovie
+    a owl:ObjectProperty ;
+    rdfs:label "has NMActorMovie" ;
+    rdfs:domain m:Movie ;
+    rdfs:range m:NMActorMovie ;
+    chi:aggregation "composite (whole side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Composition" ;
+    dafi:sourceDirection "Source -> Destination" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{0E58A34C-0910-441d-B6D6-03FA75D65FA6}" .
+
+m:PosterPrimary_hasMovie
+    a owl:ObjectProperty ;
+    rdfs:label "has Movie" ;
+    rdfs:domain m:PosterPrimary ;
+    rdfs:range m:Movie ;
+    chi:aggregation "composite (part side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Composition" ;
+    dafi:sourceDirection "Destination -> Source" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{3D520551-7B8C-45fd-AF41-A61F2276FEB7}" .
+
+m:PosterSecondary_GraphicalRepresentedBy
+    a owl:ObjectProperty ;
+    rdfs:label "Graphical represented by" ;
+    rdfs:domain m:PosterSecondary ;
+    rdfs:range m:Movie ;
+    chi:aggregation "composite (part side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "composition" ;
+    dafi:sourceDirection "Destination -> Source" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{D8A64DCA-F7DD-4ce7-A9D0-A2D832137085}" .
+
+m:insertANewMovieWithAPIRequest_hasMovie
+    a owl:ObjectProperty ;
+    rdfs:label "has Movie" ;
+    rdfs:domain m:insertANewMovieWithAPIRequest ;
+    rdfs:range m:Movie ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Association" ;
+    dafi:sourceDirection "Unspecified" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{97B03E13-833B-45ab-B591-2F471079DADA}" .
+
+m:Request_hasFilm
+    a owl:ObjectProperty ;
+    rdfs:label "has Film" ;
+    rdfs:domain m:Request ;
+    rdfs:range m:Film ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Association" ;
+    dafi:sourceDirection "Unspecified" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{5D216B0C-1F51-4f04-9F7A-9D65C1A29E66}" .
+
+m:insertANewMovieWithnoncompilantAPIRequest_hasFilm
+    a owl:ObjectProperty ;
+    rdfs:label "has Film" ;
+    rdfs:domain m:insertANewMovieWithnoncompilantAPIRequest ;
+    rdfs:range m:Film ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Association" ;
+    dafi:sourceDirection "Unspecified" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{B6705107-E2C0-4de9-9043-D2184E16A6B8}" .
+
+m:insertANewMovieWithnoncompilantAPIRequest_hasFilm_2
+    a owl:ObjectProperty ;
+    rdfs:label "has Film" ;
+    rdfs:domain m:insertANewMovieWithnoncompilantAPIRequest ;
+    rdfs:range m:Film ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Association" ;
+    dafi:sourceDirection "Unspecified" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{EA64C457-848F-4a64-A74E-E99105CFAB6B}" .
+
+m:UserRDB_hasLocktable
+    a owl:ObjectProperty ;
+    rdfs:label "has Locktable" ;
+    rdfs:domain m:UserRDB ;
+    rdfs:range m:Locktable ;
+    chi:aggregation "composite (whole side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Composition" ;
+    dafi:sourceDirection "Unspecified" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{DE40CF20-0CC2-43f4-B0B5-A08B38BD574E}" .
+
+m:UserRDB_hasNMUserRole
+    a owl:ObjectProperty ;
+    rdfs:label "has NMUserRole" ;
+    rdfs:domain m:UserRDB ;
+    rdfs:range m:NMUserRole ;
+    chi:aggregation "composite (whole side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Composition" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{7004D370-5C53-48e6-A737-5A3718E5861B}" ;
+    owl:inverseOf m:NMUserRole_hasUserRDB .
+
+m:NMUserRole_hasUserRDB
+    a owl:ObjectProperty ;
+    rdfs:label "has UserRDB" ;
+    rdfs:domain m:NMUserRole ;
+    rdfs:range m:UserRDB ;
+    chi:aggregation "composite (part side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Composition" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{7004D370-5C53-48e6-A737-5A3718E5861B}" .
+
+m:RoleRDB_hasNMUserRole
+    a owl:ObjectProperty ;
+    rdfs:label "has NMUserRole" ;
+    rdfs:domain m:RoleRDB ;
+    rdfs:range m:NMUserRole ;
+    chi:aggregation "composite (whole side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Composition" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{8C8786F7-C3A4-4940-A193-41966325C6B3}" ;
+    owl:inverseOf m:NMUserRole_hasRoleRDB .
+
+m:NMUserRole_hasRoleRDB
+    a owl:ObjectProperty ;
+    rdfs:label "has RoleRDB" ;
+    rdfs:domain m:NMUserRole ;
+    rdfs:range m:RoleRDB ;
+    chi:aggregation "composite (part side)" ;
+    dafi:sourceConnectorType "Association" ;
+    dafi:sourceConnectorName "Composition" ;
+    dafi:sourceDirection "Bi-Directional" ;
+    dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafm:eaGuid "{8C8786F7-C3A4-4940-A193-41966325C6B3}" .
+
+# ---------------------------------------------------------------------
+# SHACL shapes
+# ---------------------------------------------------------------------
+
+mshape:ActorShape
+    a sh:NodeShape ;
+    sh:targetClass m:Actor ;
+    sh:property [ sh:path m:Actor_hasNMActorMovie ; sh:class m:NMActorMovie ] .
+
+mshape:DateShape
+    a sh:NodeShape ;
+    sh:targetClass m:Date ;
+    sh:property [ sh:path m:Date_year ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[1-2][0-9][0-9][0-9]$" ; sh:message "Year: YYYY" ],
+        [ sh:path m:Date_hasMovie ; sh:class m:Movie ] .
+
+mshape:DirectorShape
+    a sh:NodeShape ;
+    sh:targetClass m:Director ;
+    sh:property [ sh:path m:Director_b ; sh:class m:Movie ] .
+
+mshape:EntityBaseShape
+    a sh:NodeShape ;
+    sh:targetClass m:EntityBase ;
+    sh:property [ sh:path m:EntityBase_created ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:EntityBase_Mario ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:EntityBase_Pippo ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:EntityBase_creator ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:EntityBase_lastEditor ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:EntityBase_modified ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:EntityBaseExtendedShape
+    a sh:NodeShape ;
+    sh:targetClass m:EntityBaseExtended ;
+    sh:property [ sh:path m:EntityBaseExtended_name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:EntityBaseExtended_description ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:GenreShape
+    a sh:NodeShape ;
+    sh:targetClass m:Genre ;
+    sh:property [ sh:path m:Genre_hasMovie ; sh:class m:Movie ] .
+
+mshape:ImageShape
+    a sh:NodeShape ;
+    sh:targetClass m:Image ;
+    sh:property [ sh:path m:Image_fileName ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:LanguageShape
+    a sh:NodeShape ;
+    sh:targetClass m:Language ;
+    sh:property [ sh:path m:Language_shortForm ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:MovieShape
+    a sh:NodeShape ;
+    sh:targetClass m:Movie ;
+    sh:property [ sh:path m:Movie_alias ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Movie_color ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Movie_country ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[A-Z][A-Z]$" ; sh:message "2 letter country code (eg US)." ],
+        [ sh:path m:Movie_genre ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Movie_URL ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Movie_language ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Movie_plot ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Movie_runtime ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9][0-9][0-9]$" ; sh:message "time in minutes (eg 090)" ],
+        [ sh:path m:Movie_date ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Movie_hasDate ; sh:class m:Date ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Movie_a ; sh:class m:Director ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Movie_hasGenre ; sh:class m:Genre ],
+        [ sh:path m:Movie_hasLanguage ; sh:class m:Language ],
+        [ sh:path m:Movie_hasNMActorMovie ; sh:class m:NMActorMovie ] .
+
+mshape:NMActorMovieShape
+    a sh:NodeShape ;
+    sh:targetClass m:NMActorMovie ;
+    sh:property [ sh:path m:NMActorMovie_hasActor ; sh:class m:Actor ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass m:Person ;
+    sh:property [ sh:path m:Person_surname ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Person_birth ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Person_nationality ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Person_SIN ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:PosterShape
+    a sh:NodeShape ;
+    sh:targetClass m:Poster .
+
+mshape:PosterPrimaryShape
+    a sh:NodeShape ;
+    sh:targetClass m:PosterPrimary ;
+    sh:property [ sh:path m:PosterPrimary_hasMovie ; sh:class m:Movie ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:PosterSecondaryShape
+    a sh:NodeShape ;
+    sh:targetClass m:PosterSecondary ;
+    sh:property [ sh:path m:PosterSecondary_GraphicalRepresentedBy ; sh:class m:Movie ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:InsertNewMovieRequestShape
+    a sh:NodeShape ;
+    sh:targetClass m:InsertNewMovieRequest .
+
+mshape:InsertNewMovieResponseShape
+    a sh:NodeShape ;
+    sh:targetClass m:InsertNewMovieResponse .
+
+mshape:insertANewMovieWithAPIRequestShape
+    a sh:NodeShape ;
+    sh:targetClass m:insertANewMovieWithAPIRequest ;
+    sh:property [ sh:path m:insertANewMovieWithAPIRequest_hasActor ; sh:class m:Actor ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:insertANewMovieWithAPIRequest_hasDirector ; sh:class m:Director ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:insertANewMovieWithAPIRequest_hasMovie ; sh:class m:Movie ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:insertANewMovieWithAPIResponseShape
+    a sh:NodeShape ;
+    sh:targetClass m:insertANewMovieWithAPIResponse .
+
+mshape:FilmShape
+    a sh:NodeShape ;
+    sh:targetClass m:Film ;
+    sh:property [ sh:path m:Film_Titel ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Film_lenght ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Film_Director ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Film_Nation ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Film_FilmType ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:identifiedObjectShape
+    a sh:NodeShape ;
+    sh:targetClass m:identifiedObject ;
+    sh:property [ sh:path m:identifiedObject_id ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:insertANewMovieWithnoncompilantAPIRequestShape
+    a sh:NodeShape ;
+    sh:targetClass m:insertANewMovieWithnoncompilantAPIRequest ;
+    sh:property [ sh:path m:insertANewMovieWithnoncompilantAPIRequest_hasFilm ; sh:class m:Film ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:insertANewMovieWithnoncompilantAPIRequest_hasFilm_2 ; sh:class m:Film ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:insertANewMovieWithnoncompilantAPIResponseShape
+    a sh:NodeShape ;
+    sh:targetClass m:insertANewMovieWithnoncompilantAPIResponse .
+
+mshape:ProtagonistShape
+    a sh:NodeShape ;
+    sh:targetClass m:Protagonist ;
+    sh:property [ sh:path m:Protagonist_fullName ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:RequestShape
+    a sh:NodeShape ;
+    sh:targetClass m:Request ;
+    sh:property [ sh:path m:Request_hasFilm ; sh:class m:Film ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:AdodbseqShape
+    a sh:NodeShape ;
+    sh:targetClass m:Adodbseq .
+
+mshape:LocktableShape
+    a sh:NodeShape ;
+    sh:targetClass m:Locktable ;
+    sh:property [ sh:path m:Locktable_objectid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Locktable_sessionid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Locktable_since ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:NMUserRoleShape
+    a sh:NodeShape ;
+    sh:targetClass m:NMUserRole ;
+    sh:property [ sh:path m:NMUserRole_hasUserRDB ; sh:class m:UserRDB ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:NMUserRole_hasRoleRDB ; sh:class m:RoleRDB ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:RoleRDBShape
+    a sh:NodeShape ;
+    sh:targetClass m:RoleRDB ;
+    sh:property [ sh:path m:RoleRDB_name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:RoleRDB_hasNMUserRole ; sh:class m:NMUserRole ] .
+
+mshape:TranslationShape
+    a sh:NodeShape ;
+    sh:targetClass m:Translation ;
+    sh:property [ sh:path m:Translation_attribute ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Translation_language ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Translation_objectid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:Translation_translation ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mshape:UserRDBShape
+    a sh:NodeShape ;
+    sh:targetClass m:UserRDB ;
+    sh:property [ sh:path m:UserRDB_config ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:UserRDB_firstname ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:UserRDB_login ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:UserRDB_name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:UserRDB_password ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:UserRDB_hasLocktable ; sh:class m:Locktable ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path m:UserRDB_hasNMUserRole ; sh:class m:NMUserRole ] .

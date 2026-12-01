@@ -132,6 +132,7 @@ The properties `Likehood`, `MounthPath` and `plattform` are now `likelihood`, `M
 * profile_ecore: the Ecore variant of the DAF UML profile.
 * quicklinker: the QuickLink definition of the metamodel, for creating only valid connections.
 * referenceData: reference data and script groups used in the MDG.
+* referenceModels: domain models converted into DAF-aligned ontologies (OWL with SHACL shapes), e.g. `filmology/filmology-2026.ttl`. `referenceModels/tools/chronos_xmi_to_owl.py` converts a Chronos XMI model; see [referenceModels/README.md](referenceModels/README.md).
 * Repository Structure: the TOGAF-based catalog structure for an enterprise repository.
 * technology: the DAF MDG technology file (`DAF.xml`) and, under `rdf`, the generated semantic model. `generate_schema_oas.py` regenerates the JSON schema and the OpenAPI description from the semantic model (Python with rdflib and PyYAML: `python technology/generate_schema_oas.py technology/rdf/DAF-semantic-model.ttl API/DigitalArchitectureFramework-OAS.yaml Metamodel_json/DAFSchema.json API/DigitalArchitectureFramework-OAS.yaml "7.0.0 Beta 7"`).
 * test model: models for testing the metamodel and the MDG.
