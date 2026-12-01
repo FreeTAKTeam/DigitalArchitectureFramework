@@ -8,6 +8,8 @@
 @prefix daf:      <https://freetakteam.github.io/DAF/model#> .
 @prefix dafm:     <https://freetakteam.github.io/DAF/metamodel#> .
 @prefix dafi:     <https://freetakteam.github.io/DAF/instance#> .
+@prefix dafrel:   <https://freetakteam.github.io/DAF/relationship#> .
+@prefix dafpred:  <https://freetakteam.github.io/DAF/predicate#> .
 @prefix uml:      <https://freetakteam.github.io/DAF/uml#> .
 @prefix chi:      <https://freetakteam.github.io/DAF/referenceModels/chronos#> .
 @prefix m:        <https://freetakteam.github.io/DAF/referenceModels/filmology#> .
@@ -20,9 +22,9 @@
     dcterms:title "Filmology reference model 2026" ;
     dcterms:description "Domain ontology converted from a Chronos UML model (Enterprise Architect XMI 2.1). Chronos ChiNode classes are DAF dModelClass; ChiValue and ChiValueRef attributes are DAF dValue and dValueRef." ;
     dcterms:source "Filmology2026.xmi.xml" ;
-    dcterms:created "2026-12-01T12:55:03"^^xsd:dateTime ;
+    dcterms:created "2026-12-01T13:15:18"^^xsd:dateTime ;
     dafi:dafVersion "7.0.0 Beta 7" ;
-    dafi:exporterVersion "1.0.0" ;
+    dafi:exporterVersion "1.1.0" ;
     dafi:sourceProfile "Chronos" ;
     dafi:rootPackage m:package_model .
 
@@ -43,6 +45,8 @@ dafi:sourceAlias a owl:AnnotationProperty .
 dafi:sourceAuthor a owl:AnnotationProperty .
 dafi:sourceStatus a owl:AnnotationProperty .
 dafi:sourceVersion a owl:AnnotationProperty .
+dafi:resolvedDAFType a owl:AnnotationProperty .
+dafi:semanticDirectionReversed a owl:AnnotationProperty .
 dafm:eaGuid a owl:AnnotationProperty .
 chi:aggregation a owl:AnnotationProperty .
 chi:appDataType a owl:AnnotationProperty .
@@ -1473,6 +1477,8 @@ m:Actor_hasNMActorMovie
     dafi:sourceConnectorName "Composition" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{6126F6F9-DA6E-4ae7-AB6D-620E5EC31512}" ;
     owl:inverseOf m:NMActorMovie_hasActor .
 
@@ -1486,6 +1492,8 @@ m:NMActorMovie_hasActor
     dafi:sourceConnectorName "Composition" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed true ;
     dafm:eaGuid "{6126F6F9-DA6E-4ae7-AB6D-620E5EC31512}" .
 
 m:insertANewMovieWithAPIRequest_hasActor
@@ -1497,6 +1505,8 @@ m:insertANewMovieWithAPIRequest_hasActor
     dafi:sourceConnectorName "Association" ;
     dafi:sourceDirection "Unspecified" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{E9436004-05EB-427e-A0FC-B4E3EFBEB4A7}" .
 
 m:Date_hasMovie
@@ -1509,6 +1519,8 @@ m:Date_hasMovie
     dafi:sourceConnectorName "Aggregation" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{037B2657-5C12-4ece-AEE5-F3ACDC2611BD}" ;
     owl:inverseOf m:Movie_hasDate .
 
@@ -1522,6 +1534,8 @@ m:Movie_hasDate
     dafi:sourceConnectorName "Aggregation" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed true ;
     dafm:eaGuid "{037B2657-5C12-4ece-AEE5-F3ACDC2611BD}" .
 
 m:Director_b
@@ -1534,6 +1548,8 @@ m:Director_b
     dafi:sourceConnectorName "Aggregation" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{AE1CCAD3-4D60-44de-BC99-5CECC975DB90}" ;
     owl:inverseOf m:Movie_a .
 
@@ -1547,6 +1563,8 @@ m:Movie_a
     dafi:sourceConnectorName "Aggregation" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed true ;
     dafm:eaGuid "{AE1CCAD3-4D60-44de-BC99-5CECC975DB90}" .
 
 m:insertANewMovieWithAPIRequest_hasDirector
@@ -1558,6 +1576,8 @@ m:insertANewMovieWithAPIRequest_hasDirector
     dafi:sourceConnectorName "Association" ;
     dafi:sourceDirection "Unspecified" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{FD1DAEC1-0E2A-40ac-9252-3BD8E4A06DFA}" .
 
 m:Movie_hasGenre
@@ -1570,6 +1590,8 @@ m:Movie_hasGenre
     dafi:sourceConnectorName "Aggregation" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{A6B9ABF7-4E07-4c4e-A2E1-720DF33DC983}" ;
     owl:inverseOf m:Genre_hasMovie .
 
@@ -1583,6 +1605,8 @@ m:Genre_hasMovie
     dafi:sourceConnectorName "Aggregation" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed true ;
     dafm:eaGuid "{A6B9ABF7-4E07-4c4e-A2E1-720DF33DC983}" .
 
 m:Movie_hasLanguage
@@ -1593,6 +1617,8 @@ m:Movie_hasLanguage
     dafi:sourceConnectorType "Association" ;
     dafi:sourceDirection "Source -> Destination" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{403A206B-1660-4732-9562-D221FA611963}" .
 
 m:Movie_hasNMActorMovie
@@ -1605,6 +1631,8 @@ m:Movie_hasNMActorMovie
     dafi:sourceConnectorName "Composition" ;
     dafi:sourceDirection "Source -> Destination" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{0E58A34C-0910-441d-B6D6-03FA75D65FA6}" .
 
 m:PosterPrimary_hasMovie
@@ -1617,6 +1645,8 @@ m:PosterPrimary_hasMovie
     dafi:sourceConnectorName "Composition" ;
     dafi:sourceDirection "Destination -> Source" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed true ;
     dafm:eaGuid "{3D520551-7B8C-45fd-AF41-A61F2276FEB7}" .
 
 m:PosterSecondary_GraphicalRepresentedBy
@@ -1629,6 +1659,8 @@ m:PosterSecondary_GraphicalRepresentedBy
     dafi:sourceConnectorName "composition" ;
     dafi:sourceDirection "Destination -> Source" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed true ;
     dafm:eaGuid "{D8A64DCA-F7DD-4ce7-A9D0-A2D832137085}" .
 
 m:insertANewMovieWithAPIRequest_hasMovie
@@ -1640,6 +1672,8 @@ m:insertANewMovieWithAPIRequest_hasMovie
     dafi:sourceConnectorName "Association" ;
     dafi:sourceDirection "Unspecified" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{97B03E13-833B-45ab-B591-2F471079DADA}" .
 
 m:Request_hasFilm
@@ -1651,6 +1685,8 @@ m:Request_hasFilm
     dafi:sourceConnectorName "Association" ;
     dafi:sourceDirection "Unspecified" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{5D216B0C-1F51-4f04-9F7A-9D65C1A29E66}" .
 
 m:insertANewMovieWithnoncompilantAPIRequest_hasFilm
@@ -1662,6 +1698,8 @@ m:insertANewMovieWithnoncompilantAPIRequest_hasFilm
     dafi:sourceConnectorName "Association" ;
     dafi:sourceDirection "Unspecified" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{B6705107-E2C0-4de9-9043-D2184E16A6B8}" .
 
 m:insertANewMovieWithnoncompilantAPIRequest_hasFilm_2
@@ -1673,6 +1711,8 @@ m:insertANewMovieWithnoncompilantAPIRequest_hasFilm_2
     dafi:sourceConnectorName "Association" ;
     dafi:sourceDirection "Unspecified" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{EA64C457-848F-4a64-A74E-E99105CFAB6B}" .
 
 m:UserRDB_hasLocktable
@@ -1685,6 +1725,8 @@ m:UserRDB_hasLocktable
     dafi:sourceConnectorName "Composition" ;
     dafi:sourceDirection "Unspecified" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{DE40CF20-0CC2-43f4-B0B5-A08B38BD574E}" .
 
 m:UserRDB_hasNMUserRole
@@ -1697,6 +1739,8 @@ m:UserRDB_hasNMUserRole
     dafi:sourceConnectorName "Composition" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{7004D370-5C53-48e6-A737-5A3718E5861B}" ;
     owl:inverseOf m:NMUserRole_hasUserRDB .
 
@@ -1710,6 +1754,8 @@ m:NMUserRole_hasUserRDB
     dafi:sourceConnectorName "Composition" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed true ;
     dafm:eaGuid "{7004D370-5C53-48e6-A737-5A3718E5861B}" .
 
 m:RoleRDB_hasNMUserRole
@@ -1722,6 +1768,8 @@ m:RoleRDB_hasNMUserRole
     dafi:sourceConnectorName "Composition" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed false ;
     dafm:eaGuid "{8C8786F7-C3A4-4940-A193-41966325C6B3}" ;
     owl:inverseOf m:NMUserRole_hasRoleRDB .
 
@@ -1735,7 +1783,46 @@ m:NMUserRole_hasRoleRDB
     dafi:sourceConnectorName "Composition" ;
     dafi:sourceDirection "Bi-Directional" ;
     dafi:sourceFQStereotype "Chronos::ChiAssociation" ;
+    dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass ;
+    dafi:semanticDirectionReversed true ;
     dafm:eaGuid "{8C8786F7-C3A4-4940-A193-41966325C6B3}" .
+
+# ---------------------------------------------------------------------
+# DAF relationships: dModelClassAssociatesModelClass between the model classes
+# ---------------------------------------------------------------------
+
+m:Actor dafpred:dModelClassAssociatesModelClass m:NMActorMovie .
+m:NMActorMovie dafpred:dModelClassAssociatesModelClass_inverse m:Actor .
+m:insertANewMovieWithAPIRequest dafpred:dModelClassAssociatesModelClass m:Actor .
+m:Actor dafpred:dModelClassAssociatesModelClass_inverse m:insertANewMovieWithAPIRequest .
+m:Date dafpred:dModelClassAssociatesModelClass m:Movie .
+m:Movie dafpred:dModelClassAssociatesModelClass_inverse m:Date .
+m:Director dafpred:dModelClassAssociatesModelClass m:Movie .
+m:Movie dafpred:dModelClassAssociatesModelClass_inverse m:Director .
+m:insertANewMovieWithAPIRequest dafpred:dModelClassAssociatesModelClass m:Director .
+m:Director dafpred:dModelClassAssociatesModelClass_inverse m:insertANewMovieWithAPIRequest .
+m:Movie dafpred:dModelClassAssociatesModelClass m:Genre .
+m:Genre dafpred:dModelClassAssociatesModelClass_inverse m:Movie .
+m:Movie dafpred:dModelClassAssociatesModelClass m:Language .
+m:Language dafpred:dModelClassAssociatesModelClass_inverse m:Movie .
+m:Movie dafpred:dModelClassAssociatesModelClass m:NMActorMovie .
+m:NMActorMovie dafpred:dModelClassAssociatesModelClass_inverse m:Movie .
+m:Movie dafpred:dModelClassAssociatesModelClass m:PosterPrimary .
+m:PosterPrimary dafpred:dModelClassAssociatesModelClass_inverse m:Movie .
+m:Movie dafpred:dModelClassAssociatesModelClass m:PosterSecondary .
+m:PosterSecondary dafpred:dModelClassAssociatesModelClass_inverse m:Movie .
+m:insertANewMovieWithAPIRequest dafpred:dModelClassAssociatesModelClass m:Movie .
+m:Movie dafpred:dModelClassAssociatesModelClass_inverse m:insertANewMovieWithAPIRequest .
+m:Request dafpred:dModelClassAssociatesModelClass m:Film .
+m:Film dafpred:dModelClassAssociatesModelClass_inverse m:Request .
+m:insertANewMovieWithnoncompilantAPIRequest dafpred:dModelClassAssociatesModelClass m:Film .
+m:Film dafpred:dModelClassAssociatesModelClass_inverse m:insertANewMovieWithnoncompilantAPIRequest .
+m:UserRDB dafpred:dModelClassAssociatesModelClass m:Locktable .
+m:Locktable dafpred:dModelClassAssociatesModelClass_inverse m:UserRDB .
+m:UserRDB dafpred:dModelClassAssociatesModelClass m:NMUserRole .
+m:NMUserRole dafpred:dModelClassAssociatesModelClass_inverse m:UserRDB .
+m:RoleRDB dafpred:dModelClassAssociatesModelClass m:NMUserRole .
+m:NMUserRole dafpred:dModelClassAssociatesModelClass_inverse m:RoleRDB .
 
 # ---------------------------------------------------------------------
 # SHACL shapes

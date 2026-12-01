@@ -16,6 +16,7 @@ A film catalogue: movies, people (actors, directors), genres, languages, release
 | Values (`daf:dValue`) | 39 |
 | Value refs (`daf:dValueRef`) | 5 |
 | Object properties (associations) | 23 |
+| DAF links (`dModelClassAssociatesModelClass`) | 16 |
 | Generalizations (`rdfs:subClassOf`) | 12 |
 | Packages | 18 |
 
@@ -28,7 +29,8 @@ Namespace: `https://freetakteam.github.io/DAF/referenceModels/filmology#` (prefi
 | Class with `ChiNode` (including `ChiManyToMany` link classes) | `owl:Class` that is also an instance of `daf:dModelClass` (OWL 2 punning) |
 | Attribute with `ChiValue` | `owl:DatatypeProperty`, instance of `daf:dValue`, named `<Class>_<attribute>` |
 | Attribute with `ChiValueRef` | `owl:DatatypeProperty`, instance of `daf:dValueRef` |
-| Association with `ChiAssociation` | one `owl:ObjectProperty` per navigable end, named `<FromClass>_<role>` or `<FromClass>_has<ToClass>`; `owl:inverseOf` when bi-directional |
+| Association with `ChiAssociation` | one `owl:ObjectProperty` per navigable end, named `<FromClass>_<role>` or `<FromClass>_has<ToClass>`; `owl:inverseOf` when bi-directional. Each property carries `dafi:resolvedDAFType dafrel:dModelClassAssociatesModelClass` and `dafi:semanticDirectionReversed` (true when it runs from the EA target to the EA source) |
+| Association between two model classes | a DAF `dModelClassAssociatesModelClass` link between the classes themselves: `<source> dafpred:dModelClassAssociatesModelClass <target>` plus the `_inverse` triple, as in the industry packs. Parallel associations between the same two classes give one link |
 | Generalization | `rdfs:subClassOf` |
 | Attribute bounds, association multiplicities | OWL cardinality restrictions on the class, and `sh:minCount` / `sh:maxCount` |
 | `restrictions_match`, `restrictions_description` | `sh:pattern` (anchored) and `sh:message` |
@@ -37,6 +39,8 @@ Namespace: `https://freetakteam.github.io/DAF/referenceModels/filmology#` (prefi
 | Alias, Author, Status, Version | `dafi:sourceAlias`, `dafi:sourceAuthor`, `dafi:sourceStatus`, `dafi:sourceVersion` |
 | Other Chronos tagged values (`display_value`, `input_type`, `db_data_type`, ...) | annotation properties in the `chi:` namespace (`https://freetakteam.github.io/DAF/referenceModels/chronos#`) |
 | EA GUIDs | `dafm:eaGuid` |
+
+The object properties are deliberately not sub-properties of `dafpred:dModelClassAssociatesModelClass`. That predicate's domain and range are `daf:dModelClass`, so every movie, genre or user linked through them would be inferred to be a model class. The DAF link is stated between the classes (the model level), and the object properties relate the instances.
 
 Not converted: diagrams, the per-object audit tags (`created`, `creator`, `last_editor`, `modified`, `rsa_guid`) and the `ChiBase` stereotype, which only carries those audit tags.
 ## Regenerating

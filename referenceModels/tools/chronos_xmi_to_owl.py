@@ -7,7 +7,8 @@ Mapping (Chronos profile -> DAF 7.0):
     ChiNode            -> owl:Class typed daf:dModelClass (punning); ChiManyToMany classes are ChiNodes too
     ChiValue           -> owl:DatatypeProperty typed daf:dValue
     ChiValueRef        -> owl:DatatypeProperty typed daf:dValueRef
-    ChiAssociation     -> owl:ObjectProperty per navigable end (owl:inverseOf when bi-directional)
+    ChiAssociation     -> owl:ObjectProperty per navigable end (owl:inverseOf when bi-directional),
+                          and a dafpred:dModelClassAssociatesModelClass link between the two classes
     Generalization     -> rdfs:subClassOf
     Package            -> dafi:Package individual, classes linked with dafi:containedInPackage
     Multiplicities     -> OWL cardinality restrictions and SHACL sh:minCount / sh:maxCount
@@ -27,7 +28,9 @@ XMI = "{http://schema.omg.org/spec/XMI/2.1}"
 CHRONOS_NS = "http://www.sparxsystems.com/profiles/Chronos/"
 CUSTOM_NS = "http://www.sparxsystems.com/profiles/thecustomprofile/"
 DAF_VERSION = "7.0.0 Beta 7"
-CONVERTER_VERSION = "1.0.0"
+CONVERTER_VERSION = "1.1.0"
+ASSOC_REL = "dafrel:dModelClassAssociatesModelClass"
+ASSOC_PRED = "dafpred:dModelClassAssociatesModelClass"
 
 # Tags mapped onto the dafi source-metadata vocabulary used by the industry packs.
 SOURCE_TAGS = {"alias": "dafi:sourceAlias", "author": "dafi:sourceAuthor",
@@ -188,7 +191,8 @@ def convert(path, slug, title):
     ns = f"https://freetakteam.github.io/DAF/referenceModels/{slug}#"
     onto_iri = f"https://freetakteam.github.io/DAF/referenceModels/{slug}"
     w = Writer()
-    stats = {"dModelClass": 0, "dValue": 0, "dValueRef": 0, "objectProperties": 0, "subClassOf": 0, "packages": 0}
+    stats = {"dModelClass": 0, "dValue": 0, "dValueRef": 0, "objectProperties": 0, "subClassOf": 0, "packages": 0,
+             "dModelClassAssociatesModelClass": 0}
     warnings = []
 
     prefixes = [
@@ -202,6 +206,8 @@ def convert(path, slug, title):
         ("daf", "https://freetakteam.github.io/DAF/model#"),
         ("dafm", "https://freetakteam.github.io/DAF/metamodel#"),
         ("dafi", "https://freetakteam.github.io/DAF/instance#"),
+        ("dafrel", "https://freetakteam.github.io/DAF/relationship#"),
+        ("dafpred", "https://freetakteam.github.io/DAF/predicate#"),
         ("uml", "https://freetakteam.github.io/DAF/uml#"),
         ("chi", "https://freetakteam.github.io/DAF/referenceModels/chronos#"),
         ("m", ns),
@@ -243,6 +249,7 @@ def convert(path, slug, title):
                         "dafi:exporterVersion", "dafi:sourceProfile", "dafi:sourceElementType", "dafi:sourceFQStereotype",
                         "dafi:sourceConnectorType", "dafi:sourceConnectorName", "dafi:sourceDirection",
                         "dafi:sourceAlias", "dafi:sourceAuthor", "dafi:sourceStatus", "dafi:sourceVersion",
+                        "dafi:resolvedDAFType", "dafi:semanticDirectionReversed",
                         "dafm:eaGuid"]
     chi_props = set(["chi:isAbstract", "chi:defaultValue", "chi:aggregation", "chi:sourceType"])
 
@@ -366,6 +373,7 @@ def convert(path, slug, title):
 
     # ---- associations ---------------------------------------------------------
     assoc_blocks = []
+    m1_links = []   # (source class, target class) for dModelClassAssociatesModelClass
     for assoc in m.associations:
         aid = assoc.get(XMI + "id")
         c = m.ext_connectors.get(aid)
@@ -398,6 +406,9 @@ def convert(path, slug, title):
         agg = next((e["agg"] for e in (s, t) if e["agg"] not in (None, "none")), "none")
         cname = (c.get("name") or assoc.get("name") or "").strip()
         made = []
+        link = (class_iri[s["cls"]], class_iri[t["cls"]])
+        if link not in m1_links:
+            m1_links.append(link)
         for frm, to in hops:
             from_name = m.ext_elements[frm["cls"]].get("name").strip()
             to_name = m.ext_elements[to["cls"]].get("name").strip()
@@ -411,6 +422,8 @@ def convert(path, slug, title):
                      ("dafi:sourceConnectorName", lit(cname) if cname else None),
                      ("dafi:sourceDirection", lit(direction)),
                      ("dafi:sourceFQStereotype", lit("Chronos::ChiAssociation") if "ChiAssociation" in (props.get("stereotype") or "") else None),
+                     ("dafi:resolvedDAFType", ASSOC_REL),
+                     ("dafi:semanticDirectionReversed", "false" if frm is s else "true"),
                      ("dafm:eaGuid", lit(guid(aid)))]
             made.append((p, pairs))
             lo, hi = multiplicity(to["mult"])
@@ -492,6 +505,21 @@ def convert(path, slug, title):
     w.raw("# ---------------------------------------------------------------------\n# Associations (Chronos ChiAssociation)\n# ---------------------------------------------------------------------")
     for p, pairs in assoc_blocks:
         w.subject(p, pairs)
+
+    # Every ChiNode is a dModelClass, so each association is also a DAF
+    # dModelClassAssociatesModelClass link between the model classes themselves
+    # (asserted on the punned class IRIs, source -> target as drawn in EA, plus the
+    # inverse predicate, as the industry packs do). Making the object properties
+    # sub-properties of dafpred:* instead would wrongly type every movie or genre
+    # instance as a dModelClass through the predicate's domain and range.
+    w.raw("# ---------------------------------------------------------------------\n# DAF relationships: dModelClassAssociatesModelClass between the model classes\n# ---------------------------------------------------------------------")
+    lines = []
+    for src_c, tgt_c in m1_links:
+        lines.append(f"{src_c} {ASSOC_PRED} {tgt_c} .")
+        lines.append(f"{tgt_c} {ASSOC_PRED}_inverse {src_c} .")
+        stats["dModelClassAssociatesModelClass"] += 1
+    if lines:
+        w.raw("\n".join(lines))
 
     w.raw("# ---------------------------------------------------------------------\n# SHACL shapes\n# ---------------------------------------------------------------------")
     for cid, cname, _, _ in m.classes:
