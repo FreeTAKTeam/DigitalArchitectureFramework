@@ -1,0 +1,10 @@
+{
+  "note": "Targets of dafp:dValueRef__reference_value for the Film value refs. The source names the referenced class (Movie; Director for Film.Director) but not the referenced value; these targets were chosen from the attribute names and descriptions on 2026-12-01 and should be reviewed. 'name' is inherited by Movie and Director from EntityBaseExtended; Movie has no title value of its own.",
+  "references": {
+    "Film.Titel": "EntityBaseExtended.name",
+    "Film.lenght": "Movie.runtime",
+    "Film.Director": "EntityBaseExtended.name",
+    "Film.Nation": "Movie.country",
+    "Film.FilmType": "Movie.genre"
+  }
+}

@@ -22,7 +22,17 @@ A film catalogue: movies, people (actors, directors), genres, languages, release
 
 Namespace: `https://freetakteam.github.io/DAF/referenceModels/filmology#` (prefix `m:`), shapes under `.../filmology/shape#`.
 
-**Open:** the five value refs of `Film` (`Titel`, `lenght`, `Director`, `Nation`, `FilmType`) have no `dafp:dValueRef__reference_value`, which DAF 7 requires. The source names the referenced class (Movie, and Director for `Director`) but not the referenced value.
+**To review:** DAF 7 requires every value ref to name the value it references (`dafp:dValueRef__reference_value`). The source names only the referenced class (Movie, and Director for `Film.Director`), so the five targets in [filmology/reference-values.json](filmology/reference-values.json) were chosen from the attribute names and descriptions:
+
+| Value ref | References | Basis |
+|---|---|---|
+| `Film.Titel` | `EntityBaseExtended.name` | Movie has no title value; `name` is inherited by Movie |
+| `Film.lenght` | `Movie.runtime` | both are the film's length |
+| `Film.Director` | `EntityBaseExtended.name` | the Director's name, inherited through Person |
+| `Film.Nation` | `Movie.country` | both are the country |
+| `Film.FilmType` | `Movie.genre` | the film type read as the genre |
+
+The converter checks that each target is a value of the referenced class or one of its superclasses.
 
 ## Mapping from Chronos to DAF 7
 
@@ -55,6 +65,7 @@ Element fields and tagged values, written the way the DAF RDF exporter ([VB scri
 | Node tags `display_value`, `initparams`, `is_searchable`, `orderby`, `pk_name`, `table_name`, `child_order`, `is_soap`, `parent_order` | `dafp:dModelClass__<tag>` (`is_searchable`, `is_soap` as `xsd:boolean`) |
 | Value tags `app_data_type`, `db_data_type`, `display_type`, `input_type`, `is_editable`, `column_name`, `restrictions_match`, `restrictions_not_match`, `restrictions_description` | `dafp:dValue__<tag>` (`is_editable` as `xsd:boolean`); `restrictions_match` and `restrictions_description` also become `sh:pattern` (anchored) and `sh:message` |
 | (no source value) | `dafp:dModelClass___metatype "Model Class"`, mandatory in DAF 7; the DAF MDG default |
+| Value-ref target (`--reference-values` file) | `dafp:dValueRef__reference_value` |
 
 Not converted:
 - Tags declared but never filled in.
@@ -73,7 +84,7 @@ The object properties are deliberately not sub-properties of `dafpred:dModelClas
 The converter has no dependencies beyond Python 3:
 
 ```powershell
-python referenceModels/tools/chronos_xmi_to_owl.py <path>/Filmology2026.xmi.xml referenceModels/filmology/filmology-2026.ttl --name filmology --title "Filmology reference model 2026"
+python referenceModels/tools/chronos_xmi_to_owl.py <path>/Filmology2026.xmi.xml referenceModels/filmology/filmology-2026.ttl --name filmology --title "Filmology reference model 2026" --reference-values referenceModels/filmology/reference-values.json
 ```
 
 It prints the counts, every tagged value written per DAF 7 property, everything not converted, and a warning for anything it could not map.

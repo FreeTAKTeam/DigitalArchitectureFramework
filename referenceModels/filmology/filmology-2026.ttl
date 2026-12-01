@@ -21,7 +21,7 @@
     dcterms:title "Filmology reference model 2026" ;
     dcterms:description "DAF 7 domain ontology converted from a Chronos UML model (Enterprise Architect XMI 2.1). Classes are DAF model classes (dModelClass), attributes are DAF values (dValue, dValueRef), and associations are DAF dModelClassAssociatesModelClass links." ;
     dcterms:source "Filmology2026.xmi.xml" ;
-    dcterms:created "2026-12-01T13:23:55"^^xsd:dateTime ;
+    dcterms:created "2026-12-01T13:26:33"^^xsd:dateTime ;
     dafi:dafVersion "7.0.0 Beta 7" ;
     dafi:exporterVersion "2.0.0" ;
     dafi:sourceProfile "Chronos" ;
@@ -1649,6 +1649,7 @@ m:Film_Titel
     dafp:createdBy "aName, aRole" ;
     dafp:status "Proposed" ;
     dafp:version "1.0" ;
+    dafp:dValueRef__reference_value m:EntityBaseExtended_name ;
     dafi:sourceElementType "Attribute" ;
     dafm:eaGuid "{15F33B65-22DD-4c94-9718-79EC04FC2A77}" .
 
@@ -1673,6 +1674,7 @@ m:Film_lenght
     dafp:createdBy "aName, aRole" ;
     dafp:status "Proposed" ;
     dafp:version "1.0" ;
+    dafp:dValueRef__reference_value m:Movie_runtime ;
     dafi:sourceElementType "Attribute" ;
     dafm:eaGuid "{65DF8E30-AE61-417d-A7B1-4E89A85E3761}" .
 
@@ -1695,6 +1697,7 @@ m:Film_Director
     dafp:createdBy "aName, aRole" ;
     dafp:status "Proposed" ;
     dafp:version "1.0" ;
+    dafp:dValueRef__reference_value m:EntityBaseExtended_name ;
     dafi:sourceElementType "Attribute" ;
     dafm:eaGuid "{0AF1C4A8-2453-4a71-8FC5-09C143959F03}" .
 
@@ -1719,6 +1722,7 @@ m:Film_Nation
     dafp:createdBy "aName, aRole" ;
     dafp:status "Proposed" ;
     dafp:version "1.0" ;
+    dafp:dValueRef__reference_value m:Movie_country ;
     dafi:sourceElementType "Attribute" ;
     dafm:eaGuid "{5670438D-03C0-4171-BDE7-41E8F2219E0F}" .
 
@@ -1741,6 +1745,7 @@ m:Film_FilmType
     dafp:createdBy "aName, aRole" ;
     dafp:status "Proposed" ;
     dafp:version "1.0" ;
+    dafp:dValueRef__reference_value m:Movie_genre ;
     dafi:sourceElementType "Attribute" ;
     dafm:eaGuid "{3E19A07D-0040-4a7d-90A5-15A7A60992DD}" .
 

@@ -30,6 +30,7 @@ import argparse
 import collections
 import datetime
 import html
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -260,7 +261,8 @@ def map_tags(tags, specific, report, owner):
     return pairs
 
 
-def convert(path, slug, title):
+def convert(path, slug, title, reference_values=None):
+    reference_values = reference_values or {}
     m = Model(path)
     rep = Report()
     ns = f"https://freetakteam.github.io/DAF/referenceModels/{slug}#"
@@ -359,6 +361,8 @@ def convert(path, slug, title):
     restrictions = {cid: [] for cid, *_ in m.classes}
     supers = {cid: [] for cid, *_ in m.classes}
     attr_blocks = []
+    attr_iri = {}      # "Class.attribute" -> property IRI
+    value_refs = []    # ("Class.attribute", pairs, reference_type)
     for cid, cname, pkg, el in m.classes:
         for g in el.findall("generalization"):
             if g.get("general") in class_iri:
@@ -405,6 +409,10 @@ def convert(path, slug, title):
             pairs += tag_pairs
             pairs += [("dafi:sourceElementType", lit("Attribute")), ("dafm:eaGuid", lit(ea_guid))]
             attr_blocks.append((p, pairs))
+            attr_iri[f"{cname.strip()}.{aname}"] = p
+            if is_ref:
+                ref_type = next((v for k, v in tags_of(ext) if k == "reference_type"), "")
+                value_refs.append((f"{cname.strip()}.{aname}", pairs, ref_type))
 
             lo, hi = 1, 1
             b = ext.find("bounds") if ext is not None else None
@@ -426,6 +434,43 @@ def convert(path, slug, title):
                 if "dafp:dValue__restrictions_description" in tags:
                     sp.append(f"sh:message {tags['dafp:dValue__restrictions_description']}")
             shapes[cid].append(sp)
+
+    # ---- value refs: dafp:dValueRef__reference_value -------------------------------
+    # The source names only the referenced node (reference_type, a source identifier); the
+    # referenced value comes from the --reference-values file. A target must be a value of the
+    # referenced node or of one of its superclasses.
+    node_by_source_id = {}
+    for cid, cname, _, _ in m.classes:
+        project = m.ext_elements[cid].find("project")
+        kw = (project.get("keywords") or "") if project is not None else ""
+        if ":" in kw:
+            node_by_source_id["Node:" + kw.rsplit(":", 1)[1]] = cname.strip()
+    parents = {cname.strip(): [n.strip() for g in el.findall("generalization")
+                               for i, n, _, _ in m.classes if i == g.get("general")]
+               for cid, cname, _, el in m.classes}
+
+    def ancestors(name):
+        out, todo = [], [name]
+        while todo:
+            n = todo.pop()
+            if n not in out:
+                out.append(n)
+                todo += parents.get(n, [])
+        return out
+
+    for key, pairs, ref_type in value_refs:
+        target = reference_values.get(key)
+        if not target:
+            rep.warnings.append(f"{key}: no reference_value given; DAF 7 requires one")
+            continue
+        if target not in attr_iri:
+            rep.warnings.append(f"{key}: reference_value {target!r} is not an attribute of the model")
+            continue
+        node = node_by_source_id.get("Node:" + ref_type.rsplit(":", 1)[-1]) if ref_type else None
+        if node and target.split(".")[0] not in ancestors(node):
+            rep.warnings.append(f"{key}: {target} is not a value of the referenced class {node} or its superclasses")
+        pairs.insert(-2, ("dafp:dValueRef__reference_value", attr_iri[target]))
+        rep.mapped["dafp:dValueRef__reference_value"] += 1
 
     # ---- associations ---------------------------------------------------------
     assoc_blocks, m1_links = [], []
@@ -579,8 +624,14 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--name", required=True, help="slug used in the ontology IRI, e.g. filmology")
     ap.add_argument("--title", required=True)
+    ap.add_argument("--reference-values", help="JSON file mapping 'Class.attribute' of each value ref "
+                                               "to the 'Class.attribute' it references")
     args = ap.parse_args()
-    ttl, rep = convert(args.xmi, args.name, args.title)
+    refs = {}
+    if args.reference_values:
+        with open(args.reference_values, encoding="utf-8") as f:
+            refs = json.load(f)["references"]
+    ttl, rep = convert(args.xmi, args.name, args.title, refs)
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         f.write(ttl)
     print("written", args.out)
