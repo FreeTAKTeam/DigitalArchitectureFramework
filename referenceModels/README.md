@@ -22,11 +22,11 @@ A film catalogue: movies, people (actors, directors), genres, languages, release
 
 Namespace: `https://freetakteam.github.io/DAF/referenceModels/filmology#` (prefix `m:`), shapes under `.../filmology/shape#`.
 
-**To review:** DAF 7 requires every value ref to name the value it references (`dafp:dValueRef__reference_value`). The source names only the referenced class (Movie, and Director for `Film.Director`), so the five targets in [filmology/reference-values.json](filmology/reference-values.json) were chosen from the attribute names and descriptions:
+**To review:** DAF 7 requires every value ref to name the value it references (`dafp:dValueRef__reference_value`). The source names only the referenced class (Movie, and Director for `Film.Director`), so the five targets in [filmology/reference-values.json](filmology/reference-values.json) were chosen from the attribute names and descriptions. `Film.Titel` is confirmed; the other four are still to review:
 
 | Value ref | References | Basis |
 |---|---|---|
-| `Film.Titel` | `EntityBaseExtended.name` | Movie has no title value; `name` is inherited by Movie |
+| `Film.Titel` | `EntityBaseExtended.name` | confirmed: a movie's name is its title (`name` is inherited by Movie) |
 | `Film.lenght` | `Movie.runtime` | both are the film's length |
 | `Film.Director` | `EntityBaseExtended.name` | the Director's name, inherited through Person |
 | `Film.Nation` | `Movie.country` | both are the country |
