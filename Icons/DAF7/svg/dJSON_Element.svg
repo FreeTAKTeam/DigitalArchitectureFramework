@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <title>JSON Element (dJSON_Element)</title>
+  <rect x="3" y="3.5" width="8" height="5" rx="1.2" fill="currentColor" fill-opacity="0.18"></rect><path d="M7 8.5v9.5h5 M7 13h5"></path><rect x="12" y="11" width="9" height="4" rx="1"></rect><rect x="12" y="16" width="9" height="4" rx="1"></rect>
+</svg>

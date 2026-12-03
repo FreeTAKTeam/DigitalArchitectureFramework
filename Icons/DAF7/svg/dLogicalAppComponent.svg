@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <title>Logical App Component (dLogicalAppComponent)</title>
+  <path d="M8 4.5A1.5 1.5 0 0 1 9.5 3h9A1.5 1.5 0 0 1 20 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 8 19.5z" fill="currentColor" stroke="none" fill-opacity="0.18"></path><path d="M8 7V4.5A1.5 1.5 0 0 1 9.5 3h9A1.5 1.5 0 0 1 20 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 8 19.5V17 M8 10v4" stroke-dasharray="3 2.25"></path><rect x="5" y="7" width="6" height="3" rx="1"></rect><rect x="5" y="14" width="6" height="3" rx="1"></rect>
+</svg>
