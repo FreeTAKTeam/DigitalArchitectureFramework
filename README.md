@@ -78,6 +78,12 @@ DAF separates three kinds of logic and models each with its own concepts:
 * An association between two model classes keeps the role name of each end. The DAF UML vocabulary (`technology/rdf/DAF-uml.ttl`, version 1.1.0) gains `uml:sourceRole` and `uml:targetRole`, and the model exporter writes them when an end has a role name.
 * Two associations between the same two classes can now be told apart, for example a task's owner and a task's creator.
 
+**Icons and shape scripts (Beta 8 to Beta 10).**
+* A new icon set covers all 78 element stereotypes. It keeps the DAF 6 metaphors on a 24 px grid with a 1.75 px stroke, and gives each of seven domains one colour. The icons are SVG (`Icons/DAF7/svg` with `currentColor` for Dafrion, `Icons/DAF7/svg-color` with the domain colour), plus the 16 × 16 BMP and PNG files that EA uses (`Icons/DAF7/ea`). See [Icons/DAF7/README.md](Icons/DAF7/README.md).
+* Every element's shape script shows its type as the DAF 7 icon in the top-right corner, drawn with shape-script commands in the domain colour, no longer as an Image Library bitmap. The icon shows in every notation, including the Initiative, Product, Value Stream and Open API figures. Elements drawn as their icon show no corner icon: Role, Stakeholder, an actor whose `ActorType` is not a worker or partner (including an absent one), and Capability, Objective or Test in icon notation. Status flags, the composite marker and names are unchanged. Skill, API Response and the JSON Schema subset, element, type and data type classes gain a shape script (Beta 9).
+* A business use case is drawn again as an ellipse with the business slash. A core use case (`isCore` = True, which replaces the DAF 5 stereotype `dBusinessUseCaseCore`) has a second slash (Beta 10).
+* The shape scripts are kept in `shapescripts/DAF7`. `Icons/DAF7/build_icons.py` generates their icon parts and all the icon files from one source.
+
 **Relationships and names.**
 Every relationship end has a multiplicity, and ends that blocked realistic models are opened. Misspelled names are corrected:
 
@@ -120,7 +126,7 @@ The properties `Likehood`, `MounthPath` and `plattform` are now `likelihood`, `M
 * Docs: the DAF manual and supporting documentation of the metamodel.
 * DocumentTemplates, HTML templates: templates for generating documents and HTML from EA models.
 * EA searches, Queries: model searches and SQL queries.
-* Icons, shapescripts: the DAF icons and the shape scripts for DAF elements.
+* Icons, shapescripts: the DAF icons and the shape scripts for DAF elements. The DAF 7 icons are in `Icons/DAF7` and the DAF 7 shape scripts, one per stereotype, in `shapescripts/DAF7`. The other folders hold the DAF 6 originals.
 * MatrixProfiles: relationship matrix profiles.
 * Metamodel, Metamodel_json: the metamodel as XMI and as JSON schema (`DAFSchema.json`, generated from the semantic model).
 * Model: the Sparx EA project that defines the metamodel used by the MDG.
